@@ -1,0 +1,265 @@
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --accent: #c5362b;
+    --accent-hover: #e04038;
+    --cream: #e8e4df;
+    --muted: #706b65;
+    --muted-light: #9e9890;
+    --border: #252220;
+    --border-light: #3a3632;
+    --surface: #141414;
+  }
+
+  .demo-area {
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  /* Simulated nav bar */
+  .mock-nav {
+    background: rgba(10,10,10,0.95);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+  .mock-nav::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+  .nav-logo {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted-light);
+  }
+  .nav-sep { color: var(--border-light); font-size: 10px; margin: 0 10px; }
+
+  /* CURRENT button */
+  .btn-current {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    padding: 4px 10px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    background: transparent;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-current:hover { background: var(--accent); color: #0a0a0a; }
+
+  /* OPTION A — Filled, solid */
+  .btn-a {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    padding: 5px 14px;
+    border: none;
+    color: #fff;
+    background: var(--accent);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 600;
+  }
+  .btn-a:hover { background: var(--accent-hover); box-shadow: 0 0 12px rgba(197,54,43,0.4); }
+
+  /* OPTION B — Outlined + icon + more padding */
+  .btn-b {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    padding: 5px 12px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    background: transparent;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-b:hover { background: var(--accent); color: #0a0a0a; }
+  .btn-b svg { width: 10px; height: 10px; }
+
+  /* OPTION C — Ghost/editorial, cream text, accent underline on hover */
+  .btn-c {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    padding: 5px 12px;
+    border: 1px solid var(--border-light);
+    color: var(--cream);
+    background: transparent;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-c:hover { border-color: var(--cream); background: var(--cream); color: #0a0a0a; }
+  .btn-c svg { width: 10px; height: 10px; }
+
+  .option-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    padding: 10px 14px 4px;
+    background: var(--bg);
+  }
+  .option-desc {
+    font-size: 11px;
+    color: var(--muted-light);
+    padding: 0 14px 12px;
+    background: var(--bg);
+    line-height: 1.5;
+  }
+</style>
+
+<h2>CV Button Styles</h2>
+<p class="subtitle">Three directions for the nav bar CV button — shown in context. Click to select your preferred direction.</p>
+
+<div class="options">
+
+  <!-- CURRENT -->
+  <div class="option" data-choice="current" onclick="toggleSelect(this)">
+    <div class="letter">→</div>
+    <div class="content">
+      <div class="demo-area">
+        <div class="option-label">Current</div>
+        <div style="background:var(--bg);padding:0 14px 14px;">
+          <div class="mock-nav">
+            <span class="nav-logo">Angus Coulson</span>
+            <div class="nav-links">
+              <span>About</span><span class="nav-sep">/</span>
+              <span>Work</span><span class="nav-sep">/</span>
+              <span>Contact</span><span class="nav-sep">/</span>
+              <a class="btn-current" href="#">My CV</a>
+            </div>
+          </div>
+        </div>
+        <div class="option-desc">Outlined accent border, fills solid on hover. Subtle — blends with nav links.</div>
+      </div>
+      <h3>Current style</h3>
+      <p>Keep as-is. Works, but low visual weight — easy to miss.</p>
+    </div>
+  </div>
+
+  <!-- OPTION A -->
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <div class="demo-area">
+        <div class="option-label">Option A — Filled</div>
+        <div style="background:var(--bg);padding:0 14px 14px;">
+          <div class="mock-nav">
+            <span class="nav-logo">Angus Coulson</span>
+            <div class="nav-links">
+              <span>About</span><span class="nav-sep">/</span>
+              <span>Work</span><span class="nav-sep">/</span>
+              <span>Contact</span><span class="nav-sep">/</span>
+              <a class="btn-a" href="#">My CV</a>
+            </div>
+          </div>
+        </div>
+        <div class="option-desc">Solid accent fill. Prominent — clearly a primary CTA. Hover adds a subtle glow.</div>
+      </div>
+      <h3>Filled / prominent</h3>
+      <p>Most eye-catching. Good if the CV is a key hiring action.</p>
+    </div>
+  </div>
+
+  <!-- OPTION B -->
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <div class="demo-area">
+        <div class="option-label">Option B — Outlined + download icon</div>
+        <div style="background:var(--bg);padding:0 14px 14px;">
+          <div class="mock-nav">
+            <span class="nav-logo">Angus Coulson</span>
+            <div class="nav-links">
+              <span>About</span><span class="nav-sep">/</span>
+              <span>Work</span><span class="nav-sep">/</span>
+              <span>Contact</span><span class="nav-sep">/</span>
+              <a class="btn-b" href="#">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                My CV
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="option-desc">Outlined with a download icon. Communicates intent clearly — fills on hover.</div>
+      </div>
+      <h3>Outlined + icon</h3>
+      <p>Balanced — matches existing border style but more descriptive.</p>
+    </div>
+  </div>
+
+  <!-- OPTION C -->
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <div class="demo-area">
+        <div class="option-label">Option C — Ghost / cream</div>
+        <div style="background:var(--bg);padding:0 14px 14px;">
+          <div class="mock-nav">
+            <span class="nav-logo">Angus Coulson</span>
+            <div class="nav-links">
+              <span>About</span><span class="nav-sep">/</span>
+              <span>Work</span><span class="nav-sep">/</span>
+              <span>Contact</span><span class="nav-sep">/</span>
+              <a class="btn-c" href="#">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                My CV
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="option-desc">Cream-bordered ghost button. Flips to cream fill on hover. Understated — matches the editorial look.</div>
+      </div>
+      <h3>Ghost / editorial</h3>
+      <p>Most restrained. Fits the broadsheet aesthetic, less promotional feel.</p>
+    </div>
+  </div>
+
+</div>

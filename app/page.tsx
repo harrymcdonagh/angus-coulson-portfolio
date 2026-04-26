@@ -123,7 +123,7 @@ export default function Home() {
                 className="anim-slide-up delay-600 text-[1.35rem] sm:text-[1.6rem] leading-[1.35] text-cream/80 italic"
                 style={{ fontFamily: "var(--font-playfair)" }}
               >
-                Telling stories that matter &mdash; from the pitch to the page.
+                Reporting, writing and analysis.
               </p>
             </div>
             <div className="md:col-span-4 md:col-start-7">

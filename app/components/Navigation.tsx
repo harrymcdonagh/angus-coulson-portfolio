@@ -60,6 +60,15 @@ export default function Navigation() {
                 </a>
               </span>
             ))}
+            <span className="text-border-light mx-3 text-xs select-none">/</span>
+            <a
+              href="/cv.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[0.7rem] uppercase tracking-[0.2em] px-3 py-1.5 bg-accent text-white hover:bg-accent-hover transition-colors duration-300 rounded-sm font-semibold shadow-[0_0_0_0_rgba(197,54,43,0)] hover:shadow-[0_0_12px_rgba(197,54,43,0.4)]"
+            >
+              My CV
+            </a>
           </div>
 
           {/* Mobile hamburger */}
@@ -99,6 +108,14 @@ export default function Navigation() {
               {link.label}
             </a>
           ))}
+          <a
+            href="/cv.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[0.7rem] uppercase tracking-[0.2em] self-start px-3 py-1.5 bg-accent text-white hover:bg-accent-hover transition-colors duration-300 rounded-sm font-semibold"
+          >
+            My CV
+          </a>
         </div>
       </div>
     </nav>

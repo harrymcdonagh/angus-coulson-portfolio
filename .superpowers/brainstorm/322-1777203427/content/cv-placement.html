@@ -1,0 +1,197 @@
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --accent: #c5362b;
+    --cream: #e8e4df;
+    --muted: #706b65;
+    --muted-light: #9e9890;
+    --border: #252220;
+    --border-light: #3a3632;
+  }
+
+  .page-diagram {
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    overflow: hidden;
+    font-size: 10px;
+    color: var(--muted-light);
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .section-block {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .section-block:last-child { border-bottom: none; }
+
+  .section-name {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    min-width: 70px;
+  }
+
+  .section-content {
+    flex: 1;
+    font-size: 10px;
+    color: var(--muted-light);
+  }
+
+  .cv-pill {
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 3px 8px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 2px;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  .cv-pill-ghost {
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 3px 8px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .nav-bar-mock {
+    background: rgba(10,10,10,0.97);
+    border-bottom: 2px solid var(--accent);
+    padding: 0 14px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 9px;
+  }
+
+  .tag-existing {
+    font-size: 8px;
+    color: var(--muted);
+    font-style: italic;
+    border: 1px solid var(--border);
+    padding: 1px 5px;
+    border-radius: 2px;
+  }
+
+  .tag-new {
+    font-size: 8px;
+    color: var(--accent);
+    border: 1px dashed var(--accent);
+    padding: 1px 5px;
+    border-radius: 2px;
+  }
+</style>
+
+<h2>Where should the CV appear?</h2>
+<p class="subtitle">Select all placements you'd like to add. The nav button is already there — these are the new spots.</p>
+
+<div class="options" data-multiselect>
+
+  <!-- HERO -->
+  <div class="option" data-choice="hero" onclick="toggleSelect(this)">
+    <div class="letter">1</div>
+    <div class="content">
+      <div class="page-diagram">
+        <div style="padding:8px 14px;border-bottom:1px solid var(--border);font-size:9px;color:var(--muted);">Hero section — below the name, alongside existing CTAs</div>
+        <div class="section-block" style="flex-direction:column;align-items:flex-start;gap:6px;">
+          <div style="font-family:Georgia,serif;font-size:18px;color:var(--cream);line-height:1;">Angus<br>Coulson</div>
+          <div style="height:2px;width:40px;background:var(--accent);margin:2px 0;"></div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:4px;">
+            <span style="font-size:9px;text-transform:uppercase;letter-spacing:0.15em;color:var(--accent);">View work →</span>
+            <span style="color:var(--border-light);">/</span>
+            <span style="font-size:9px;text-transform:uppercase;letter-spacing:0.15em;color:var(--muted-light);">Get in touch</span>
+            <span style="color:var(--border-light);">/</span>
+            <span class="cv-pill">↓ My CV</span>
+            <span class="tag-new">new</span>
+          </div>
+        </div>
+      </div>
+      <h3>Hero — CTA row</h3>
+      <p>Highest visibility. Recruiters see it immediately. Natural alongside "View work" and "Get in touch".</p>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="option" data-choice="about" onclick="toggleSelect(this)">
+    <div class="letter">2</div>
+    <div class="content">
+      <div class="page-diagram">
+        <div style="padding:8px 14px;border-bottom:1px solid var(--border);font-size:9px;color:var(--muted);">About section — end of bio, before the reader moves on</div>
+        <div class="section-block" style="flex-direction:column;align-items:flex-start;gap:4px;">
+          <div style="font-size:9px;color:var(--muted-light);line-height:1.5;margin-bottom:6px;">I'm currently looking for opportunities in broadcast<br>and digital journalism…</div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="cv-pill">↓ Download CV</span>
+            <span class="tag-new">new</span>
+          </div>
+        </div>
+      </div>
+      <h3>About — end of bio</h3>
+      <p>Contextually strong. Someone reading your bio is already interested — natural next step.</p>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="option" data-choice="contact" onclick="toggleSelect(this)">
+    <div class="letter">3</div>
+    <div class="content">
+      <div class="page-diagram">
+        <div style="padding:8px 14px;border-bottom:1px solid var(--border);font-size:9px;color:var(--muted);">Contact section — third option alongside Email &amp; LinkedIn</div>
+        <div class="section-block" style="flex-direction:column;gap:5px;align-items:stretch;">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);">
+            <span>Email</span><span style="color:var(--accent);font-size:9px;">anguscoulson1@gmail.com →</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);">
+            <span>LinkedIn</span><span style="color:var(--accent);font-size:9px;">Angus Coulson →</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:5px 0;">
+            <span>CV</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="color:var(--accent);font-size:9px;">Download PDF →</span>
+              <span class="tag-new">new</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h3>Contact — third item</h3>
+      <p>Logical: recruiters reaching out also want the CV. Fits the existing row pattern perfectly.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="option" data-choice="footer" onclick="toggleSelect(this)">
+    <div class="letter">4</div>
+    <div class="content">
+      <div class="page-diagram">
+        <div style="padding:8px 14px;border-bottom:1px solid var(--border);font-size:9px;color:var(--muted);">Footer — alongside email &amp; LinkedIn icons</div>
+        <div class="section-block" style="justify-content:space-between;">
+          <span style="font-family:Georgia,serif;color:var(--cream);opacity:0.4;font-size:11px;">Angus Coulson</span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span>✉</span>
+            <span>in</span>
+            <div style="display:flex;align-items:center;gap:4px;">
+              <span class="cv-pill-ghost">CV</span>
+              <span class="tag-new">new</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h3>Footer — icon row</h3>
+      <p>Persistent, low-key presence. Catches anyone who scrolled all the way through.</p>
+    </div>
+  </div>
+
+</div>
