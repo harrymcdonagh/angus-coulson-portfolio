@@ -13,6 +13,58 @@ const TRACKS = [
   { title: 'Social Media', src: '/social%20media%20radio%20package.wav' },
 ];
 
+function VolumeIcon({ volume, className }: { volume: number; className: string }) {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" className={className}>
+      {volume === 0
+        ? <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z" />
+        : volume < 0.5
+        ? <path d="M18.5 12A4.5 4.5 0 0 0 16 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM5 9v6h4l5 5V4L9 9H5z" />
+        : <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+      }
+    </svg>
+  );
+}
+
+function VolumeSlider({
+  volume,
+  onChange,
+  className,
+}: {
+  volume: number;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  className: string;
+}) {
+  return (
+    <input
+      type="range"
+      min={0}
+      max={1}
+      step={0.02}
+      value={volume}
+      onChange={onChange}
+      aria-label="Volume"
+      className={`${className} h-[2px] appearance-none cursor-pointer rounded-none
+        [&::-webkit-slider-thumb]:appearance-none
+        [&::-webkit-slider-thumb]:w-3
+        [&::-webkit-slider-thumb]:h-3
+        [&::-webkit-slider-thumb]:rounded-full
+        [&::-webkit-slider-thumb]:bg-accent
+        [&::-webkit-slider-thumb]:border-0
+        [&::-webkit-slider-thumb]:cursor-pointer
+        [&::-moz-range-thumb]:w-3
+        [&::-moz-range-thumb]:h-3
+        [&::-moz-range-thumb]:rounded-full
+        [&::-moz-range-thumb]:bg-accent
+        [&::-moz-range-thumb]:border-0
+        [&::-moz-range-thumb]:cursor-pointer`}
+      style={{
+        background: `linear-gradient(to right, var(--accent) ${volume * 100}%, var(--border-light) ${volume * 100}%)`,
+      }}
+    />
+  );
+}
+
 export default function RadioPlayer() {
   const [activeTrack, setActiveTrack] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -23,6 +75,7 @@ export default function RadioPlayer() {
   );
   const [loadError, setLoadError] = useState(false);
   const [volume, setVolume] = useState(1);
+  const [volumeOpen, setVolumeOpen] = useState(false);
 
   const volumeRef = useRef(1);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -317,43 +370,33 @@ export default function RadioPlayer() {
             </button>
           </div>
 
-          {/* Volume */}
-          <div className="flex items-center gap-3">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" className="text-muted flex-shrink-0">
-              {volume === 0
-                ? <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
-                : volume < 0.5
-                ? <path d="M18.5 12A4.5 4.5 0 0 0 16 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM5 9v6h4l5 5V4L9 9H5z"/>
-                : <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-              }
-            </svg>
-            <input
-              type="range"
-              min={0}
-              max={1}
-              step={0.02}
-              value={volume}
-              onChange={handleVolumeChange}
-              aria-label="Volume"
-              className="flex-1 h-[2px] appearance-none cursor-pointer rounded-none
-                bg-border-light
-                [&::-webkit-slider-thumb]:appearance-none
-                [&::-webkit-slider-thumb]:w-3
-                [&::-webkit-slider-thumb]:h-3
-                [&::-webkit-slider-thumb]:rounded-full
-                [&::-webkit-slider-thumb]:bg-accent
-                [&::-webkit-slider-thumb]:border-0
-                [&::-webkit-slider-thumb]:cursor-pointer
-                [&::-moz-range-thumb]:w-3
-                [&::-moz-range-thumb]:h-3
-                [&::-moz-range-thumb]:rounded-full
-                [&::-moz-range-thumb]:bg-accent
-                [&::-moz-range-thumb]:border-0
-                [&::-moz-range-thumb]:cursor-pointer"
-              style={{
-                background: `linear-gradient(to right, var(--accent) ${volume * 100}%, var(--border-light) ${volume * 100}%)`
-              }}
-            />
+          {/* Volume — mobile: always-visible inline slider */}
+          <div className="flex md:hidden items-center gap-3">
+            <VolumeIcon volume={volume} className="text-muted flex-shrink-0" />
+            <VolumeSlider volume={volume} onChange={handleVolumeChange} className="flex-1" />
+          </div>
+
+          {/* Volume — desktop: button that expands a slider */}
+          <div className="hidden md:flex items-center justify-end gap-2">
+            <div
+              className={`flex items-center overflow-hidden transition-all duration-300 ease-in-out ${
+                volumeOpen ? 'max-w-[140px] opacity-100' : 'max-w-0 opacity-0'
+              }`}
+            >
+              <VolumeSlider volume={volume} onChange={handleVolumeChange} className="w-[120px] mr-2" />
+            </div>
+            <button
+              onClick={() => setVolumeOpen(o => !o)}
+              aria-label={volumeOpen ? 'Close volume' : 'Open volume'}
+              aria-expanded={volumeOpen}
+              className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors duration-200 ${
+                volumeOpen
+                  ? 'border-accent text-accent bg-accent/10'
+                  : 'border-border-light text-muted hover:text-cream hover:border-muted'
+              }`}
+            >
+              <VolumeIcon volume={volume} className="" />
+            </button>
           </div>
 
           {loadError && (
