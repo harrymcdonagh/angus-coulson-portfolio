@@ -332,71 +332,78 @@ export default function RadioPlayer() {
             <span>{formatTime(duration)}</span>
           </div>
 
-          {/* Controls */}
-          <div className="flex items-center justify-center gap-3 mb-5">
-            <button
-              onClick={handleSkipBack}
-              aria-label="Previous track"
-              className="w-8 h-8 rounded-full border border-border-light flex items-center justify-center text-muted hover:text-cream hover:border-muted transition-colors duration-200"
-            >
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
-                <path d="M1 1h1.5v4.3L10 1v10L2.5 6.7V11H1z" />
-              </svg>
-            </button>
-            <button
-              onClick={handlePlayPause}
-              aria-label={isPlaying ? 'Pause' : 'Play'}
-              className="w-[42px] h-[42px] rounded-full bg-accent hover:bg-accent-hover flex items-center justify-center text-white transition-colors duration-200"
-            >
-              {isPlaying ? (
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
-                  <rect x="2" y="1" width="4" height="12" />
-                  <rect x="8" y="1" width="4" height="12" />
+          {/* Controls + volume (desktop: all in one row; mobile: volume below) */}
+          <div className="flex items-center justify-between mb-5">
+            {/* Phantom spacer — balances the volume button so play controls stay centred on desktop */}
+            <div className="hidden md:flex items-center gap-2">
+              <div
+                className={`flex items-center overflow-hidden transition-all duration-300 ease-in-out ${
+                  volumeOpen ? 'max-w-[140px] opacity-100' : 'max-w-0 opacity-0'
+                }`}
+              >
+                <VolumeSlider volume={volume} onChange={handleVolumeChange} className="w-[120px] mr-2" />
+              </div>
+            </div>
+
+            {/* Play controls — centred */}
+            <div className="flex items-center gap-3 mx-auto md:mx-0">
+              <button
+                onClick={handleSkipBack}
+                aria-label="Previous track"
+                className="w-8 h-8 rounded-full border border-border-light flex items-center justify-center text-muted hover:text-cream hover:border-muted transition-colors duration-200"
+              >
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                  <path d="M1 1h1.5v4.3L10 1v10L2.5 6.7V11H1z" />
                 </svg>
-              ) : (
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" style={{ marginLeft: '2px' }}>
-                  <path d="M2 1l10 6-10 6z" />
+              </button>
+              <button
+                onClick={handlePlayPause}
+                aria-label={isPlaying ? 'Pause' : 'Play'}
+                className="w-[42px] h-[42px] rounded-full bg-accent hover:bg-accent-hover flex items-center justify-center text-white transition-colors duration-200"
+              >
+                {isPlaying ? (
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                    <rect x="2" y="1" width="4" height="12" />
+                    <rect x="8" y="1" width="4" height="12" />
+                  </svg>
+                ) : (
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" style={{ marginLeft: '2px' }}>
+                    <path d="M2 1l10 6-10 6z" />
+                  </svg>
+                )}
+              </button>
+              <button
+                onClick={handleSkipNext}
+                aria-label="Next track"
+                className="w-8 h-8 rounded-full border border-border-light flex items-center justify-center text-muted hover:text-cream hover:border-muted transition-colors duration-200"
+              >
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                  <path d="M11 1h-1.5v4.3L2 1v10l7.5-4.3V11H11z" />
                 </svg>
-              )}
-            </button>
-            <button
-              onClick={handleSkipNext}
-              aria-label="Next track"
-              className="w-8 h-8 rounded-full border border-border-light flex items-center justify-center text-muted hover:text-cream hover:border-muted transition-colors duration-200"
-            >
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
-                <path d="M11 1h-1.5v4.3L2 1v10l7.5-4.3V11H11z" />
-              </svg>
-            </button>
+              </button>
+            </div>
+
+            {/* Volume button — desktop only, right side */}
+            <div className="hidden md:flex items-center gap-2">
+              <button
+                onClick={() => setVolumeOpen(o => !o)}
+                aria-label={volumeOpen ? 'Close volume' : 'Open volume'}
+                aria-expanded={volumeOpen}
+                className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors duration-200 ${
+                  volumeOpen
+                    ? 'border-accent text-accent bg-accent/10'
+                    : 'border-border-light text-muted hover:text-cream hover:border-muted'
+                }`}
+              >
+                <VolumeIcon volume={volume} className="" />
+              </button>
+            </div>
           </div>
 
-          {/* Volume — mobile: always-visible inline slider */}
+          {/* Volume — mobile only: always-visible inline slider */}
           <div className="flex md:hidden items-center gap-3">
             <VolumeIcon volume={volume} className="text-muted flex-shrink-0" />
             <VolumeSlider volume={volume} onChange={handleVolumeChange} className="flex-1" />
-          </div>
-
-          {/* Volume — desktop: button that expands a slider */}
-          <div className="hidden md:flex items-center justify-end gap-2">
-            <div
-              className={`flex items-center overflow-hidden transition-all duration-300 ease-in-out ${
-                volumeOpen ? 'max-w-[140px] opacity-100' : 'max-w-0 opacity-0'
-              }`}
-            >
-              <VolumeSlider volume={volume} onChange={handleVolumeChange} className="w-[120px] mr-2" />
-            </div>
-            <button
-              onClick={() => setVolumeOpen(o => !o)}
-              aria-label={volumeOpen ? 'Close volume' : 'Open volume'}
-              aria-expanded={volumeOpen}
-              className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors duration-200 ${
-                volumeOpen
-                  ? 'border-accent text-accent bg-accent/10'
-                  : 'border-border-light text-muted hover:text-cream hover:border-muted'
-              }`}
-            >
-              <VolumeIcon volume={volume} className="" />
-            </button>
           </div>
 
           {loadError && (
