@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Mail, Linkedin, ExternalLink, ArrowRight, Mic } from "lucide-react";
 import Navigation from "./components/Navigation";
+import RadioPlayer from "./components/RadioPlayer";
 
 /* ------------------------------------------------------------------ */
 /*  DATA                                                               */
@@ -407,13 +408,18 @@ export default function Home() {
       </section>
 
       {/* ============================================================ */}
+      {/*  RADIO REPORTS                                               */}
+      {/* ============================================================ */}
+      <RadioPlayer />
+
+      {/* ============================================================ */}
       {/*  CONTACT                                                     */}
       {/* ============================================================ */}
       <section id="contact" className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           {/* Section masthead */}
           <div className="flex items-center gap-4 mb-14">
-            <span className="section-num">04</span>
+            <span className="section-num">05</span>
             <div className="h-px flex-1 bg-border" />
             <span className="text-[0.65rem] uppercase tracking-[0.25em] text-muted">
               Contact
