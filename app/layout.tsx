@@ -16,6 +16,7 @@ const playfair = Playfair_Display({
 
 export const viewport: Viewport = {
   themeColor: "#0a0a0a",
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {

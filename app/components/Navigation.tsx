@@ -28,6 +28,8 @@ export default function Navigation() {
           : "bg-transparent"
       }`}
     >
+      {/* Safe area fill for iPhone status bar */}
+      <div className="bg-[#0a0a0a]" style={{ height: "env(safe-area-inset-top)" }} />
       {/* Thin accent line at very top */}
       <div className="h-[2px] bg-accent" />
 
