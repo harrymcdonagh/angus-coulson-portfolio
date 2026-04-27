@@ -176,11 +176,11 @@ export default function Home() {
             <div className="h-px flex-1 bg-border" />
           </div>
 
-          <div className="grid grid-cols-12 gap-6 lg:gap-20">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 lg:gap-20">
             {/* Image column */}
-            <div className="col-span-4 sm:col-span-3 lg:col-span-4 flex flex-col gap-6">
+            <div className="md:col-span-3 lg:col-span-4 flex flex-col gap-6">
               {/* REPLACE: /public/images/profile.jpeg— Recommended: 600x600 square headshot */}
-              <div className="relative aspect-[3/4] overflow-hidden w-full">
+              <div className="relative aspect-[3/4] overflow-hidden w-full max-w-[180px] md:max-w-none">
                 <div className="absolute top-0 left-0 right-0 h-[3px] bg-accent z-10" />
                 <Image
                   src="/images/profile.jpg"
@@ -204,7 +204,7 @@ export default function Home() {
             </div>
 
             {/* Text column */}
-            <div className="col-span-8 sm:col-span-9 lg:col-span-7 lg:col-start-6">
+            <div className="md:col-span-9 lg:col-span-7 lg:col-start-6">
               <h2
                 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.1] tracking-[-0.02em] mb-10 text-cream"
                 style={{ fontFamily: "var(--font-playfair)" }}
