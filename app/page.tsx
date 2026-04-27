@@ -164,7 +164,7 @@ export default function Home() {
       {/* ============================================================ */}
       {/*  ABOUT                                                       */}
       {/* ============================================================ */}
-      <section id="about" className="py-20 sm:py-28">
+      <section id="about" className="py-16 sm:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           {/* Section masthead */}
           <div className="flex items-center gap-4 mb-14">
@@ -249,7 +249,7 @@ export default function Home() {
       {/* ============================================================ */}
       {/*  PUBLISHED WORK                                              */}
       {/* ============================================================ */}
-      <section id="work" className="py-20 sm:py-28">
+      <section id="work" className="py-16 sm:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           {/* Section masthead */}
           <div className="flex items-center gap-4 mb-6">
@@ -335,7 +335,7 @@ export default function Home() {
       {/* ============================================================ */}
       {/*  ADDITIONAL WORK                                             */}
       {/* ============================================================ */}
-      <section className="py-20 sm:py-28">
+      <section className="py-16 sm:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           {/* Section masthead */}
           <div className="flex items-center gap-4 mb-6">
@@ -415,7 +415,7 @@ export default function Home() {
       {/* ============================================================ */}
       {/*  CONTACT                                                     */}
       {/* ============================================================ */}
-      <section id="contact" className="py-20 sm:py-28">
+      <section id="contact" className="py-16 sm:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           {/* Section masthead */}
           <div className="flex items-center gap-4 mb-14">
