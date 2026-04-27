@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, useEffect, useCallback } from 'react';
+import { useRef, useState, useEffect, useLayoutEffect, useCallback } from 'react';
 
 const BAR_COUNT = 24;
 const MAX_BAR_HEIGHT = 40;
@@ -29,10 +29,19 @@ export default function RadioPlayer() {
   const sourceRef = useRef<MediaElementAudioSourceNode | null>(null);
   const rafRef = useRef<number>(0);
   const autoPlayRef = useRef(false);
+  const drawBarsRef = useRef<(() => void) | undefined>(undefined);
 
   const stopVisualiser = useCallback(() => {
     cancelAnimationFrame(rafRef.current);
     setBarHeights(Array(BAR_COUNT).fill(MIN_BAR_HEIGHT));
+  }, []);
+
+  const resetPlaybackState = useCallback(() => {
+    setBarHeights(Array(BAR_COUNT).fill(MIN_BAR_HEIGHT));
+    setLoadError(false);
+    setCurrentTime(0);
+    setDuration(0);
+    setIsPlaying(false);
   }, []);
 
   const drawBars = useCallback(() => {
@@ -45,8 +54,12 @@ export default function RadioPlayer() {
         return Math.max(MIN_BAR_HEIGHT, (data[bin] / 255) * MAX_BAR_HEIGHT);
       })
     );
-    rafRef.current = requestAnimationFrame(drawBars);
+    rafRef.current = requestAnimationFrame(() => drawBarsRef.current?.());
   }, []);
+
+  useLayoutEffect(() => {
+    drawBarsRef.current = drawBars;
+  }, [drawBars]);
 
   const initAudioGraph = useCallback(() => {
     if (!audioRef.current) return;
@@ -76,11 +89,7 @@ export default function RadioPlayer() {
       sourceRef.current.disconnect();
       sourceRef.current = null;
     }
-    stopVisualiser();
-    setLoadError(false);
-    setCurrentTime(0);
-    setDuration(0);
-    setIsPlaying(false);
+    cancelAnimationFrame(rafRef.current);
 
     const audio = new Audio(TRACKS[activeTrack].src);
     audio.preload = 'metadata';
@@ -161,10 +170,11 @@ export default function RadioPlayer() {
   const handleTrackSwitch = useCallback((index: number) => {
     if (index === activeTrack) return;
     audioRef.current?.pause();
-    stopVisualiser();
+    cancelAnimationFrame(rafRef.current);
+    resetPlaybackState();
     autoPlayRef.current = true;
     setActiveTrack(index);
-  }, [activeTrack, stopVisualiser]);
+  }, [activeTrack, resetPlaybackState]);
 
   const handleSkipBack = useCallback(() => {
     const audio = audioRef.current;
@@ -174,19 +184,21 @@ export default function RadioPlayer() {
     } else {
       const wasPlaying = !audio.paused;
       audio.pause();
-      stopVisualiser();
+      cancelAnimationFrame(rafRef.current);
+      resetPlaybackState();
       autoPlayRef.current = wasPlaying;
       setActiveTrack(i => (i - 1 + TRACKS.length) % TRACKS.length);
     }
-  }, [stopVisualiser]);
+  }, [resetPlaybackState]);
 
   const handleSkipNext = useCallback(() => {
     const wasPlaying = !(audioRef.current?.paused ?? true);
     audioRef.current?.pause();
-    stopVisualiser();
+    cancelAnimationFrame(rafRef.current);
+    resetPlaybackState();
     autoPlayRef.current = wasPlaying;
     setActiveTrack(i => (i + 1) % TRACKS.length);
-  }, [stopVisualiser]);
+  }, [resetPlaybackState]);
 
   const formatTime = (s: number) => {
     if (!isFinite(s) || isNaN(s)) return '0:00';
