@@ -269,7 +269,7 @@ export default function RadioPlayer() {
   };
 
   return (
-    <section id="radio" className="py-20 sm:py-28">
+    <section id="radio" className="py-20 sm:py-28 scroll-mt-16">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Section masthead */}
         <div className="flex items-center gap-4 mb-6">
