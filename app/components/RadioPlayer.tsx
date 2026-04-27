@@ -22,7 +22,9 @@ export default function RadioPlayer() {
     Array(BAR_COUNT).fill(MIN_BAR_HEIGHT)
   );
   const [loadError, setLoadError] = useState(false);
+  const [volume, setVolume] = useState(1);
 
+  const volumeRef = useRef(1);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
@@ -93,6 +95,7 @@ export default function RadioPlayer() {
 
     const audio = new Audio(TRACKS[activeTrack].src);
     audio.preload = 'metadata';
+    audio.volume = volumeRef.current;
     audioRef.current = audio;
 
     const onMetadata = () => {
@@ -166,6 +169,13 @@ export default function RadioPlayer() {
       audioCtxRef.current.resume();
     }
   }, [duration]);
+
+  const handleVolumeChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = parseFloat(e.target.value);
+    volumeRef.current = val;
+    setVolume(val);
+    if (audioRef.current) audioRef.current.volume = val;
+  }, []);
 
   const handleTrackSwitch = useCallback((index: number) => {
     if (index === activeTrack) return;
@@ -270,7 +280,7 @@ export default function RadioPlayer() {
           </div>
 
           {/* Controls */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center justify-center gap-3 mb-5">
             <button
               onClick={handleSkipBack}
               aria-label="Previous track"
@@ -305,6 +315,45 @@ export default function RadioPlayer() {
                 <path d="M11 1h-1.5v4.3L2 1v10l7.5-4.3V11H11z" />
               </svg>
             </button>
+          </div>
+
+          {/* Volume */}
+          <div className="flex items-center gap-3">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" className="text-muted flex-shrink-0">
+              {volume === 0
+                ? <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+                : volume < 0.5
+                ? <path d="M18.5 12A4.5 4.5 0 0 0 16 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM5 9v6h4l5 5V4L9 9H5z"/>
+                : <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+              }
+            </svg>
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.02}
+              value={volume}
+              onChange={handleVolumeChange}
+              aria-label="Volume"
+              className="flex-1 h-[2px] appearance-none cursor-pointer rounded-none
+                bg-border-light
+                [&::-webkit-slider-thumb]:appearance-none
+                [&::-webkit-slider-thumb]:w-3
+                [&::-webkit-slider-thumb]:h-3
+                [&::-webkit-slider-thumb]:rounded-full
+                [&::-webkit-slider-thumb]:bg-accent
+                [&::-webkit-slider-thumb]:border-0
+                [&::-webkit-slider-thumb]:cursor-pointer
+                [&::-moz-range-thumb]:w-3
+                [&::-moz-range-thumb]:h-3
+                [&::-moz-range-thumb]:rounded-full
+                [&::-moz-range-thumb]:bg-accent
+                [&::-moz-range-thumb]:border-0
+                [&::-moz-range-thumb]:cursor-pointer"
+              style={{
+                background: `linear-gradient(to right, var(--accent) ${volume * 100}%, var(--border-light) ${volume * 100}%)`
+              }}
+            />
           </div>
 
           {loadError && (
