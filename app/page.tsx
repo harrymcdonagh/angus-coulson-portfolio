@@ -178,7 +178,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 lg:gap-20">
             {/* Image column */}
-            <div className="md:col-span-3 lg:col-span-4 flex flex-col gap-6">
+            <div className="md:col-span-3 lg:col-span-4 flex flex-col gap-6 items-center md:items-start">
               {/* REPLACE: /public/images/profile.jpeg— Recommended: 600x600 square headshot */}
               <div className="relative aspect-[3/4] overflow-hidden w-full max-w-[180px] md:max-w-none">
                 <div className="absolute top-0 left-0 right-0 h-[3px] bg-accent z-10" />
