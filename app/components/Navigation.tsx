@@ -22,14 +22,11 @@ export default function Navigation() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-[#0a0a0a]/90 backdrop-blur-lg"
-          : "bg-transparent"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-[#0a0a0a] ${
+        scrolled ? "backdrop-blur-lg" : ""
       }`}
+      style={{ paddingTop: "env(safe-area-inset-top)" }}
     >
-      {/* Safe area fill for iPhone status bar */}
-      <div className="bg-[#0a0a0a]" style={{ height: "env(safe-area-inset-top)" }} />
       {/* Thin accent line at very top */}
       <div className="h-[2px] bg-accent" />
 

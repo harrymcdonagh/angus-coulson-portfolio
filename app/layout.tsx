@@ -44,6 +44,10 @@ export const metadata: Metadata = {
     description:
       "Portfolio of Angus Coulson, MA Broadcast & Digital Journalism student at UEA.",
   },
+  other: {
+    "apple-mobile-web-app-capable": "yes",
+    "apple-mobile-web-app-status-bar-style": "black-translucent",
+  },
 };
 
 export default function RootLayout({
