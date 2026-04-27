@@ -1,7 +1,11 @@
 'use client';
 
+import { useRef, useState, useEffect, useCallback } from 'react';
+
 const BAR_COUNT = 24;
+const MAX_BAR_HEIGHT = 40;
 const MIN_BAR_HEIGHT = 2;
+const BIN_RANGE_MAX = 60;
 
 const TRACKS = [
   { title: 'Cost of Living', src: '/cost%20of%20living%20package%20radio.mp3' },
@@ -10,11 +14,162 @@ const TRACKS = [
 ];
 
 export default function RadioPlayer() {
-  const activeTrack = 0;
-  const isPlaying = false;
-  const currentTime = 0;
-  const duration = 0;
-  const barHeights = Array(BAR_COUNT).fill(MIN_BAR_HEIGHT);
+  const [activeTrack, setActiveTrack] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [barHeights, setBarHeights] = useState<number[]>(
+    Array(BAR_COUNT).fill(MIN_BAR_HEIGHT)
+  );
+  const [loadError, setLoadError] = useState(false);
+
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const analyserRef = useRef<AnalyserNode | null>(null);
+  const sourceRef = useRef<MediaElementAudioSourceNode | null>(null);
+  const rafRef = useRef<number>(0);
+  const autoPlayRef = useRef(false);
+
+  const stopVisualiser = useCallback(() => {
+    cancelAnimationFrame(rafRef.current);
+    setBarHeights(Array(BAR_COUNT).fill(MIN_BAR_HEIGHT));
+  }, []);
+
+  const drawBars = useCallback(() => {
+    if (!analyserRef.current) return;
+    const data = new Uint8Array(analyserRef.current.frequencyBinCount);
+    analyserRef.current.getByteFrequencyData(data);
+    setBarHeights(
+      Array.from({ length: BAR_COUNT }, (_, i) => {
+        const bin = Math.floor((i / BAR_COUNT) * BIN_RANGE_MAX);
+        return Math.max(MIN_BAR_HEIGHT, (data[bin] / 255) * MAX_BAR_HEIGHT);
+      })
+    );
+    rafRef.current = requestAnimationFrame(drawBars);
+  }, []);
+
+  const initAudioGraph = useCallback(() => {
+    if (!audioRef.current) return;
+    if (!audioCtxRef.current) {
+      const ctx = new AudioContext();
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.connect(ctx.destination);
+      audioCtxRef.current = ctx;
+      analyserRef.current = analyser;
+    }
+    if (!sourceRef.current) {
+      const source = audioCtxRef.current.createMediaElementSource(audioRef.current);
+      source.connect(analyserRef.current!);
+      sourceRef.current = source;
+    }
+  }, []);
+
+  useEffect(() => {
+    if (sourceRef.current) {
+      sourceRef.current.disconnect();
+      sourceRef.current = null;
+    }
+    stopVisualiser();
+    setLoadError(false);
+    setCurrentTime(0);
+    setDuration(0);
+    setIsPlaying(false);
+
+    const audio = new Audio(TRACKS[activeTrack].src);
+    audio.preload = 'metadata';
+    audioRef.current = audio;
+
+    const onMetadata = () => {
+      setDuration(audio.duration);
+      if (autoPlayRef.current) {
+        autoPlayRef.current = false;
+        initAudioGraph();
+        if (audioCtxRef.current?.state === 'suspended') {
+          audioCtxRef.current.resume();
+        }
+        audio.play().then(() => {
+          setIsPlaying(true);
+          rafRef.current = requestAnimationFrame(drawBars);
+        }).catch(() => {});
+      }
+    };
+    const onTimeUpdate = () => setCurrentTime(audio.currentTime);
+    const onEnded = () => {
+      setIsPlaying(false);
+      stopVisualiser();
+    };
+    const onError = () => setLoadError(true);
+
+    audio.addEventListener('loadedmetadata', onMetadata);
+    audio.addEventListener('timeupdate', onTimeUpdate);
+    audio.addEventListener('ended', onEnded);
+    audio.addEventListener('error', onError);
+
+    return () => {
+      audio.pause();
+      cancelAnimationFrame(rafRef.current);
+      audio.removeEventListener('loadedmetadata', onMetadata);
+      audio.removeEventListener('timeupdate', onTimeUpdate);
+      audio.removeEventListener('ended', onEnded);
+      audio.removeEventListener('error', onError);
+      audio.src = '';
+    };
+  }, [activeTrack, stopVisualiser, initAudioGraph, drawBars]);
+
+  const handlePlayPause = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (isPlaying) {
+      audio.pause();
+      setIsPlaying(false);
+      stopVisualiser();
+    } else {
+      initAudioGraph();
+      if (audioCtxRef.current?.state === 'suspended') {
+        audioCtxRef.current.resume();
+      }
+      audio.play().then(() => {
+        setIsPlaying(true);
+        rafRef.current = requestAnimationFrame(drawBars);
+      }).catch(() => {});
+    }
+  }, [isPlaying, stopVisualiser, initAudioGraph, drawBars]);
+
+  const handleSeek = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const audio = audioRef.current;
+    if (!audio || !duration) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    audio.currentTime = ((e.clientX - rect.left) / rect.width) * duration;
+  }, [duration]);
+
+  const handleTrackSwitch = useCallback((index: number) => {
+    if (index === activeTrack) return;
+    audioRef.current?.pause();
+    stopVisualiser();
+    autoPlayRef.current = true;
+    setActiveTrack(index);
+  }, [activeTrack, stopVisualiser]);
+
+  const handleSkipBack = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.currentTime > 2) {
+      audio.currentTime = 0;
+    } else {
+      audio.pause();
+      stopVisualiser();
+      autoPlayRef.current = isPlaying;
+      setActiveTrack(i => (i - 1 + TRACKS.length) % TRACKS.length);
+    }
+  }, [isPlaying, stopVisualiser]);
+
+  const handleSkipNext = useCallback(() => {
+    audioRef.current?.pause();
+    stopVisualiser();
+    autoPlayRef.current = isPlaying;
+    setActiveTrack(i => (i + 1) % TRACKS.length);
+  }, [isPlaying, stopVisualiser]);
 
   const formatTime = (s: number) => {
     if (!isFinite(s) || isNaN(s)) return '0:00';
@@ -71,7 +226,10 @@ export default function RadioPlayer() {
           </div>
 
           {/* Progress bar */}
-          <div className="h-[2px] bg-border mb-1.5 cursor-pointer">
+          <div
+            className="h-[2px] bg-border mb-1.5 cursor-pointer"
+            onClick={handleSeek}
+          >
             <div
               className="h-[2px] bg-accent"
               style={{ width: duration ? `${(currentTime / duration) * 100}%` : '0%' }}
@@ -85,6 +243,7 @@ export default function RadioPlayer() {
           {/* Controls */}
           <div className="flex items-center gap-3">
             <button
+              onClick={handleSkipBack}
               aria-label="Previous track"
               className="w-8 h-8 rounded-full border border-border-light flex items-center justify-center text-muted hover:text-cream hover:border-muted transition-colors duration-200"
             >
@@ -93,14 +252,23 @@ export default function RadioPlayer() {
               </svg>
             </button>
             <button
+              onClick={handlePlayPause}
               aria-label={isPlaying ? 'Pause' : 'Play'}
               className="w-[42px] h-[42px] rounded-full bg-accent hover:bg-accent-hover flex items-center justify-center text-white transition-colors duration-200"
             >
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" style={{ marginLeft: '2px' }}>
-                <path d="M2 1l10 6-10 6z" />
-              </svg>
+              {isPlaying ? (
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                  <rect x="2" y="1" width="4" height="12" />
+                  <rect x="8" y="1" width="4" height="12" />
+                </svg>
+              ) : (
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" style={{ marginLeft: '2px' }}>
+                  <path d="M2 1l10 6-10 6z" />
+                </svg>
+              )}
             </button>
             <button
+              onClick={handleSkipNext}
               aria-label="Next track"
               className="w-8 h-8 rounded-full border border-border-light flex items-center justify-center text-muted hover:text-cream hover:border-muted transition-colors duration-200"
             >
@@ -109,6 +277,10 @@ export default function RadioPlayer() {
               </svg>
             </button>
           </div>
+
+          {loadError && (
+            <p className="text-[0.65rem] text-accent/70 mt-3">Unable to load audio.</p>
+          )}
         </div>
 
         {/* Track switcher */}
@@ -116,6 +288,7 @@ export default function RadioPlayer() {
           {TRACKS.map((track, i) => (
             <button
               key={i}
+              onClick={() => handleTrackSwitch(i)}
               aria-label={`Play ${track.title}`}
               aria-pressed={i === activeTrack}
               className={`flex-1 py-4 px-3 text-center text-[0.7rem] font-bold tracking-[0.02em] transition-colors duration-200 ${
