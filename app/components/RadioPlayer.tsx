@@ -8,9 +8,9 @@ const MIN_BAR_HEIGHT = 2;
 const BIN_RANGE_MAX = 60;
 
 const TRACKS = [
-  { title: 'Cost of Living', src: '/cost%20of%20living%20package%20radio.mp3' },
-  { title: 'Mental Health', src: '/mental%20health%20radio%20package.wav' },
-  { title: 'Social Media', src: '/social%20media%20radio%20package.wav' },
+  { title: 'Cost of Living for Students', src: '/cost%20of%20living%20package%20radio.mp3' },
+  { title: 'Mental Health Day at Carrow Road Stadium', src: '/mental%20health%20radio%20package.wav' },
+  { title: 'Potential Social Media Ban for Students', src: '/social%20media%20radio%20package.wav' },
 ];
 
 function VolumeIcon({ volume, className }: { volume: number; className: string }) {
