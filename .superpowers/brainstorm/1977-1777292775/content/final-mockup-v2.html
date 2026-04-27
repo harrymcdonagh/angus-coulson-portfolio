@@ -1,0 +1,136 @@
+<h2>Radio Reports — Final Mockup v2</h2>
+<p class="subtitle">Track switcher without format labels.</p>
+
+<style>
+  @keyframes symA { 0%,100%{height:5px} 50%{height:22px} }
+  @keyframes symB { 0%,100%{height:18px} 40%{height:4px} 80%{height:26px} }
+  @keyframes symC { 0%,100%{height:26px} 30%{height:8px} 70%{height:20px} }
+  @keyframes symD { 0%,100%{height:10px} 50%{height:28px} }
+  @keyframes symE { 0%,100%{height:22px} 25%{height:6px} 75%{height:16px} }
+  @keyframes symF { 0%,100%{height:7px} 60%{height:24px} }
+  @keyframes symG { 0%,100%{height:24px} 45%{height:5px} }
+  @keyframes symH { 0%,100%{height:14px} 35%{height:28px} }
+  @keyframes symI { 0%,100%{height:20px} 55%{height:7px} }
+  @keyframes symJ { 0%,100%{height:11px} 50%{height:25px} }
+  @keyframes symK { 0%,100%{height:28px} 40%{height:9px} }
+  @keyframes symL { 0%,100%{height:16px} 65%{height:28px} }
+
+  .rp-section {
+    background: #0a0a0a;
+    padding: 40px;
+    font-family: 'Georgia', serif;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .rp-masthead { display:flex; align-items:center; gap:16px; margin-bottom:24px; }
+  .rp-num { font-size:10px; letter-spacing:0.2em; color:#706b65; }
+  .rp-rule { flex:1; height:1px; background:#252220; }
+  .rp-label { font-size:9px; letter-spacing:0.25em; text-transform:uppercase; color:#706b65; }
+  .rp-heading { font-size:32px; font-weight:800; color:#e8e4df; letter-spacing:-0.02em; margin-bottom:6px; }
+  .rp-subhead { font-size:13px; color:#706b65; margin-bottom:32px; }
+
+  .rp-player { background:#141414; border:1px solid #252220; padding:28px; margin-bottom:2px; }
+  .rp-now-playing { font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:#c5362b; margin-bottom:8px; }
+  .rp-track-title { font-size:22px; font-weight:700; color:#e8e4df; margin-bottom:3px; }
+  .rp-track-meta { font-size:10px; letter-spacing:0.12em; color:#706b65; margin-bottom:20px; }
+
+  .rp-vis { display:flex; align-items:center; gap:3px; height:40px; margin-bottom:16px; }
+  .rp-bar { width:6px; background:#c5362b; border-radius:1px; flex-shrink:0; }
+  .rp-bar:nth-child(1)  { animation: symA 0.80s ease-in-out infinite; }
+  .rp-bar:nth-child(2)  { animation: symB 1.10s ease-in-out infinite; }
+  .rp-bar:nth-child(3)  { animation: symC 0.70s ease-in-out infinite; }
+  .rp-bar:nth-child(4)  { animation: symD 1.30s ease-in-out infinite; }
+  .rp-bar:nth-child(5)  { animation: symE 0.90s ease-in-out infinite; }
+  .rp-bar:nth-child(6)  { animation: symF 1.00s ease-in-out infinite; }
+  .rp-bar:nth-child(7)  { animation: symG 0.75s ease-in-out infinite; }
+  .rp-bar:nth-child(8)  { animation: symH 1.20s ease-in-out infinite; }
+  .rp-bar:nth-child(9)  { animation: symI 0.85s ease-in-out infinite; }
+  .rp-bar:nth-child(10) { animation: symJ 1.15s ease-in-out infinite; }
+  .rp-bar:nth-child(11) { animation: symK 0.65s ease-in-out infinite; }
+  .rp-bar:nth-child(12) { animation: symL 1.05s ease-in-out infinite; }
+  .rp-bar:nth-child(13) { animation: symK 0.95s ease-in-out infinite; opacity:0.85; }
+  .rp-bar:nth-child(14) { animation: symJ 1.25s ease-in-out infinite; opacity:0.7; }
+  .rp-bar:nth-child(15) { animation: symI 0.70s ease-in-out infinite; opacity:0.55; }
+  .rp-bar:nth-child(16) { animation: symH 1.10s ease-in-out infinite; opacity:0.4; }
+  .rp-bar:nth-child(17) { animation: symG 0.95s ease-in-out infinite; opacity:0.55; }
+  .rp-bar:nth-child(18) { animation: symF 1.15s ease-in-out infinite; opacity:0.7; }
+  .rp-bar:nth-child(19) { animation: symE 0.75s ease-in-out infinite; opacity:0.85; }
+  .rp-bar:nth-child(20) { animation: symD 1.00s ease-in-out infinite; }
+  .rp-bar:nth-child(21) { animation: symC 0.85s ease-in-out infinite; }
+  .rp-bar:nth-child(22) { animation: symB 1.30s ease-in-out infinite; }
+  .rp-bar:nth-child(23) { animation: symA 0.70s ease-in-out infinite; }
+  .rp-bar:nth-child(24) { animation: symH 1.10s ease-in-out infinite; opacity:0.6; }
+
+  .rp-progress-wrap { height:2px; background:#252220; margin-bottom:6px; cursor:pointer; }
+  .rp-progress-fill { height:2px; background:#c5362b; width:38%; }
+  .rp-time-row { display:flex; justify-content:space-between; font-size:9px; letter-spacing:0.1em; color:#706b65; margin-bottom:16px; }
+  .rp-controls { display:flex; align-items:center; gap:12px; }
+  .rp-btn-skip { width:32px; height:32px; border:1px solid #3a3632; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; color:#706b65; cursor:pointer; }
+  .rp-btn-play { width:42px; height:42px; background:#c5362b; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; color:#fff; cursor:pointer; }
+
+  .rp-switcher { display:flex; border:1px solid #252220; border-top:none; }
+  .rp-track-btn { flex:1; padding:16px 10px; text-align:center; cursor:pointer; border-right:1px solid #252220; }
+  .rp-track-btn:last-child { border-right:none; }
+  .rp-track-btn.active { background:#c5362b; }
+  .rp-track-btn.active .rp-tb-title { color:#fff; }
+  .rp-track-btn:not(.active) { background:#0f0f0f; }
+  .rp-tb-title { font-size:11px; font-weight:700; color:#9e9890; letter-spacing:0.02em; }
+  .rp-track-btn.active .rp-tb-title { color:#fff; }
+</style>
+
+<div class="mockup">
+  <div class="mockup-header">Section 04 — Radio Reports (live animated preview)</div>
+  <div class="mockup-body" style="padding:0;background:#0a0a0a;">
+    <div class="rp-section">
+
+      <div class="rp-masthead">
+        <span class="rp-num">04</span>
+        <div class="rp-rule"></div>
+        <span class="rp-label">Radio Reports</span>
+        <div class="rp-rule"></div>
+      </div>
+
+      <div class="rp-heading" style="font-family:Georgia,serif;">Listen to the reports</div>
+      <div class="rp-subhead">Radio packages produced during postgraduate broadcast journalism study.</div>
+
+      <div class="rp-player">
+        <div class="rp-now-playing">&#x25CF;&nbsp; Now Playing</div>
+        <div class="rp-track-title" style="font-family:Georgia,serif;">Cost of Living</div>
+        <div class="rp-track-meta">Radio Package &nbsp;·&nbsp; UEA Journalism</div>
+
+        <div class="rp-vis">
+          <div class="rp-bar"></div><div class="rp-bar"></div><div class="rp-bar"></div>
+          <div class="rp-bar"></div><div class="rp-bar"></div><div class="rp-bar"></div>
+          <div class="rp-bar"></div><div class="rp-bar"></div><div class="rp-bar"></div>
+          <div class="rp-bar"></div><div class="rp-bar"></div><div class="rp-bar"></div>
+          <div class="rp-bar"></div><div class="rp-bar"></div><div class="rp-bar"></div>
+          <div class="rp-bar"></div><div class="rp-bar"></div><div class="rp-bar"></div>
+          <div class="rp-bar"></div><div class="rp-bar"></div><div class="rp-bar"></div>
+          <div class="rp-bar"></div><div class="rp-bar"></div><div class="rp-bar"></div>
+        </div>
+
+        <div class="rp-progress-wrap"><div class="rp-progress-fill"></div></div>
+        <div class="rp-time-row"><span>1:02</span><span>2:47</span></div>
+
+        <div class="rp-controls">
+          <div class="rp-btn-skip">⏮</div>
+          <div class="rp-btn-play">▶</div>
+          <div class="rp-btn-skip">⏭</div>
+        </div>
+      </div>
+
+      <div class="rp-switcher">
+        <div class="rp-track-btn active">
+          <div class="rp-tb-title">Cost of Living</div>
+        </div>
+        <div class="rp-track-btn">
+          <div class="rp-tb-title">Mental Health</div>
+        </div>
+        <div class="rp-track-btn">
+          <div class="rp-tb-title">Social Media</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,156 @@
+<h2>Radio Reports Player — Layout Options</h2>
+<p class="subtitle">Three approaches to displaying the audio player section. Which feels right for the site's editorial tone?</p>
+
+<div class="cards">
+
+  <!-- OPTION A -->
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#111;padding:20px;font-family:Georgia,serif;">
+      <div style="border-top:3px solid #e8e4df;padding-top:12px;margin-bottom:16px;">
+        <span style="font-size:10px;letter-spacing:0.2em;color:#706b65;text-transform:uppercase;">04 — Radio Reports</span>
+      </div>
+      <!-- Track 1 -->
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #252220;">
+        <div style="width:36px;height:36px;border:1px solid #c5362b;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <div style="width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid #c5362b;margin-left:2px;"></div>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:13px;color:#e8e4df;margin-bottom:4px;font-weight:600;">Cost of Living</div>
+          <div style="height:3px;background:#252220;border-radius:2px;"><div style="height:3px;width:40%;background:#c5362b;border-radius:2px;"></div></div>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:2px;height:24px;">
+          <div style="width:3px;height:8px;background:#c5362b;opacity:0.4;"></div>
+          <div style="width:3px;height:16px;background:#c5362b;opacity:0.6;"></div>
+          <div style="width:3px;height:24px;background:#c5362b;"></div>
+          <div style="width:3px;height:12px;background:#c5362b;opacity:0.7;"></div>
+          <div style="width:3px;height:6px;background:#c5362b;opacity:0.3;"></div>
+          <div style="width:3px;height:18px;background:#c5362b;opacity:0.8;"></div>
+          <div style="width:3px;height:10px;background:#c5362b;opacity:0.5;"></div>
+          <div style="width:3px;height:20px;background:#c5362b;opacity:0.9;"></div>
+        </div>
+      </div>
+      <!-- Track 2 -->
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #252220;opacity:0.6;">
+        <div style="width:36px;height:36px;border:1px solid #3a3632;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <div style="width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid #706b65;margin-left:2px;"></div>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:13px;color:#e8e4df;margin-bottom:4px;font-weight:600;">Mental Health</div>
+          <div style="height:3px;background:#252220;border-radius:2px;"></div>
+        </div>
+        <div style="font-size:10px;color:#706b65;letter-spacing:0.1em;">2:14</div>
+      </div>
+      <!-- Track 3 -->
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 0;opacity:0.6;">
+        <div style="width:36px;height:36px;border:1px solid #3a3632;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <div style="width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid #706b65;margin-left:2px;"></div>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:13px;color:#e8e4df;margin-bottom:4px;font-weight:600;">Social Media</div>
+          <div style="height:3px;background:#252220;border-radius:2px;"></div>
+        </div>
+        <div style="font-size:10px;color:#706b65;letter-spacing:0.1em;">1:52</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Stacked Playlist</h3>
+      <p>All three tracks in a vertical list. The active track shows a live audio meter. Compact, editorial, fits the broadsheet style perfectly.</p>
+    </div>
+  </div>
+
+  <!-- OPTION B -->
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#111;padding:20px;font-family:Georgia,serif;">
+      <div style="border-top:3px solid #e8e4df;padding-top:12px;margin-bottom:16px;">
+        <span style="font-size:10px;letter-spacing:0.2em;color:#706b65;text-transform:uppercase;">04 — Radio Reports</span>
+      </div>
+      <!-- Featured player -->
+      <div style="background:#141414;border:1px solid #252220;padding:16px;margin-bottom:12px;">
+        <div style="font-size:10px;letter-spacing:0.2em;color:#c5362b;text-transform:uppercase;margin-bottom:6px;">Now Playing</div>
+        <div style="font-size:16px;color:#e8e4df;font-weight:700;margin-bottom:4px;font-family:Georgia,serif;">Cost of Living</div>
+        <div style="font-size:10px;color:#706b65;margin-bottom:12px;letter-spacing:0.1em;">Radio Package · UEA Journalism</div>
+        <!-- Waveform bars -->
+        <div style="display:flex;align-items:flex-end;gap:1.5px;height:32px;margin-bottom:10px;">
+          <div style="width:4px;height:10px;background:#c5362b;opacity:0.3;"></div>
+          <div style="width:4px;height:22px;background:#c5362b;opacity:0.5;"></div>
+          <div style="width:4px;height:32px;background:#c5362b;"></div>
+          <div style="width:4px;height:18px;background:#c5362b;opacity:0.6;"></div>
+          <div style="width:4px;height:28px;background:#c5362b;opacity:0.9;"></div>
+          <div style="width:4px;height:14px;background:#c5362b;opacity:0.4;"></div>
+          <div style="width:4px;height:24px;background:#c5362b;opacity:0.7;"></div>
+          <div style="width:4px;height:8px;background:#c5362b;opacity:0.3;"></div>
+          <div style="width:4px;height:20px;background:#c5362b;opacity:0.6;"></div>
+          <div style="width:4px;height:30px;background:#c5362b;opacity:0.8;"></div>
+          <div style="width:4px;height:16px;background:#c5362b;opacity:0.5;"></div>
+          <div style="width:4px;height:26px;background:#c5362b;opacity:0.9;"></div>
+        </div>
+        <div style="height:2px;background:#252220;margin-bottom:8px;"><div style="height:2px;width:35%;background:#c5362b;"></div></div>
+        <div style="display:flex;justify-content:center;gap:16px;">
+          <div style="width:32px;height:32px;border:1px solid #3a3632;border-radius:50%;display:flex;align-items:center;justify-content:center;">⏮</div>
+          <div style="width:40px;height:40px;background:#c5362b;border-radius:50%;display:flex;align-items:center;justify-content:center;">▶</div>
+          <div style="width:32px;height:32px;border:1px solid #3a3632;border-radius:50%;display:flex;align-items:center;justify-content:center;">⏭</div>
+        </div>
+      </div>
+      <!-- Mini track list -->
+      <div style="display:flex;gap:6px;">
+        <div style="flex:1;padding:8px;background:#c5362b;font-size:10px;color:#fff;text-align:center;letter-spacing:0.1em;">COST OF<br/>LIVING</div>
+        <div style="flex:1;padding:8px;background:#141414;border:1px solid #252220;font-size:10px;color:#706b65;text-align:center;letter-spacing:0.1em;">MENTAL<br/>HEALTH</div>
+        <div style="flex:1;padding:8px;background:#141414;border:1px solid #252220;font-size:10px;color:#706b65;text-align:center;letter-spacing:0.1em;">SOCIAL<br/>MEDIA</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Featured Player + Track Switcher</h3>
+      <p>One large focused player showing the active track, with three tabs/chips below to switch between reports. Meter visualises the active audio only.</p>
+    </div>
+  </div>
+
+  <!-- OPTION C -->
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#111;padding:20px;font-family:Georgia,serif;">
+      <div style="border-top:3px solid #e8e4df;padding-top:12px;margin-bottom:16px;">
+        <span style="font-size:10px;letter-spacing:0.2em;color:#706b65;text-transform:uppercase;">04 — Radio Reports</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <!-- Card 1 active -->
+        <div style="background:#141414;border:1px solid #c5362b;padding:12px;grid-column:1/-1;">
+          <div style="font-size:9px;letter-spacing:0.2em;color:#c5362b;text-transform:uppercase;margin-bottom:4px;">Playing</div>
+          <div style="font-size:13px;color:#e8e4df;font-weight:700;margin-bottom:8px;">Cost of Living</div>
+          <div style="display:flex;align-items:flex-end;gap:1.5px;height:20px;margin-bottom:8px;">
+            <div style="width:3px;height:8px;background:#c5362b;opacity:0.4;"></div>
+            <div style="width:3px;height:16px;background:#c5362b;opacity:0.7;"></div>
+            <div style="width:3px;height:20px;background:#c5362b;"></div>
+            <div style="width:3px;height:12px;background:#c5362b;opacity:0.6;"></div>
+            <div style="width:3px;height:18px;background:#c5362b;opacity:0.8;"></div>
+            <div style="width:3px;height:7px;background:#c5362b;opacity:0.3;"></div>
+            <div style="width:3px;height:14px;background:#c5362b;opacity:0.5;"></div>
+            <div style="width:3px;height:20px;background:#c5362b;opacity:0.9;"></div>
+            <div style="width:3px;height:10px;background:#c5362b;opacity:0.4;"></div>
+            <div style="width:3px;height:16px;background:#c5362b;opacity:0.7;"></div>
+          </div>
+          <div style="height:2px;background:#252220;"><div style="height:2px;width:45%;background:#c5362b;"></div></div>
+        </div>
+        <!-- Card 2 -->
+        <div style="background:#141414;border:1px solid #252220;padding:12px;">
+          <div style="font-size:13px;color:#9e9890;font-weight:700;margin-bottom:8px;">Mental Health</div>
+          <div style="display:flex;align-items:center;justify-content:center;height:20px;margin-bottom:8px;">
+            <div style="width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:10px solid #3a3632;"></div>
+          </div>
+          <div style="height:2px;background:#252220;"></div>
+        </div>
+        <!-- Card 3 -->
+        <div style="background:#141414;border:1px solid #252220;padding:12px;">
+          <div style="font-size:13px;color:#9e9890;font-weight:700;margin-bottom:8px;">Social Media</div>
+          <div style="display:flex;align-items:center;justify-content:center;height:20px;margin-bottom:8px;">
+            <div style="width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:10px solid #3a3632;"></div>
+          </div>
+          <div style="height:2px;background:#252220;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Magazine Grid Cards</h3>
+      <p>Active track spans full width with visualiser, two idle tracks sit below in a 2-col grid. Each card has its own play button. More visual spread.</p>
+    </div>
+  </div>
+
+</div>
