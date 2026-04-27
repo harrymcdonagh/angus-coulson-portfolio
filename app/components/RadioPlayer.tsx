@@ -66,6 +66,12 @@ export default function RadioPlayer() {
   }, []);
 
   useEffect(() => {
+    return () => {
+      audioCtxRef.current?.close();
+    };
+  }, []);
+
+  useEffect(() => {
     if (sourceRef.current) {
       sourceRef.current.disconnect();
       sourceRef.current = null;
@@ -90,8 +96,11 @@ export default function RadioPlayer() {
         }
         audio.play().then(() => {
           setIsPlaying(true);
+          cancelAnimationFrame(rafRef.current);
           rafRef.current = requestAnimationFrame(drawBars);
-        }).catch(() => {});
+        }).catch((err: unknown) => {
+          if (err instanceof DOMException && err.name !== 'AbortError') setLoadError(true);
+        });
       }
     };
     const onTimeUpdate = () => setCurrentTime(audio.currentTime);
@@ -131,8 +140,11 @@ export default function RadioPlayer() {
       }
       audio.play().then(() => {
         setIsPlaying(true);
+        cancelAnimationFrame(rafRef.current);
         rafRef.current = requestAnimationFrame(drawBars);
-      }).catch(() => {});
+      }).catch((err: unknown) => {
+        if (err instanceof DOMException && err.name !== 'AbortError') setLoadError(true);
+      });
     }
   }, [isPlaying, stopVisualiser, initAudioGraph, drawBars]);
 
@@ -141,6 +153,9 @@ export default function RadioPlayer() {
     if (!audio || !duration) return;
     const rect = e.currentTarget.getBoundingClientRect();
     audio.currentTime = ((e.clientX - rect.left) / rect.width) * duration;
+    if (audioCtxRef.current?.state === 'suspended') {
+      audioCtxRef.current.resume();
+    }
   }, [duration]);
 
   const handleTrackSwitch = useCallback((index: number) => {
@@ -159,17 +174,17 @@ export default function RadioPlayer() {
     } else {
       audio.pause();
       stopVisualiser();
-      autoPlayRef.current = isPlaying;
+      autoPlayRef.current = !(audioRef.current?.paused ?? true);
       setActiveTrack(i => (i - 1 + TRACKS.length) % TRACKS.length);
     }
-  }, [isPlaying, stopVisualiser]);
+  }, [stopVisualiser]);
 
   const handleSkipNext = useCallback(() => {
     audioRef.current?.pause();
     stopVisualiser();
-    autoPlayRef.current = isPlaying;
+    autoPlayRef.current = !(audioRef.current?.paused ?? true);
     setActiveTrack(i => (i + 1) % TRACKS.length);
-  }, [isPlaying, stopVisualiser]);
+  }, [stopVisualiser]);
 
   const formatTime = (s: number) => {
     if (!isFinite(s) || isNaN(s)) return '0:00';
