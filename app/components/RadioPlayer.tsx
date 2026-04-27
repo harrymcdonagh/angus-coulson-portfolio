@@ -172,17 +172,19 @@ export default function RadioPlayer() {
     if (audio.currentTime > 2) {
       audio.currentTime = 0;
     } else {
+      const wasPlaying = !audio.paused;
       audio.pause();
       stopVisualiser();
-      autoPlayRef.current = !(audioRef.current?.paused ?? true);
+      autoPlayRef.current = wasPlaying;
       setActiveTrack(i => (i - 1 + TRACKS.length) % TRACKS.length);
     }
   }, [stopVisualiser]);
 
   const handleSkipNext = useCallback(() => {
+    const wasPlaying = !(audioRef.current?.paused ?? true);
     audioRef.current?.pause();
     stopVisualiser();
-    autoPlayRef.current = !(audioRef.current?.paused ?? true);
+    autoPlayRef.current = wasPlaying;
     setActiveTrack(i => (i + 1) % TRACKS.length);
   }, [stopVisualiser]);
 
