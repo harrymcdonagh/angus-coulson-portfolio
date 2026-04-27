@@ -307,7 +307,7 @@ export default function RadioPlayer() {
           </p>
 
           {/* Visualiser bars */}
-          <div className="flex items-center gap-[3px] h-10 mb-4">
+          <div className="flex justify-center md:justify-start items-center gap-[3px] h-10 mb-4">
             {barHeights.map((h, i) => (
               <div
                 key={i}
@@ -333,20 +333,9 @@ export default function RadioPlayer() {
           </div>
 
           {/* Controls + volume (desktop: all in one row; mobile: volume below) */}
-          <div className="flex items-center justify-between mb-5">
-            {/* Phantom spacer — balances the volume button so play controls stay centred on desktop */}
-            <div className="hidden md:flex items-center gap-2">
-              <div
-                className={`flex items-center overflow-hidden transition-all duration-300 ease-in-out ${
-                  volumeOpen ? 'max-w-[140px] opacity-100' : 'max-w-0 opacity-0'
-                }`}
-              >
-                <VolumeSlider volume={volume} onChange={handleVolumeChange} className="w-[120px] mr-2" />
-              </div>
-            </div>
-
-            {/* Play controls — centred */}
-            <div className="flex items-center gap-3 mx-auto md:mx-0">
+          <div className="relative flex items-center justify-center mb-5">
+            {/* Play controls — truly centred */}
+            <div className="flex items-center gap-3">
               <button
                 onClick={handleSkipBack}
                 aria-label="Previous track"
@@ -383,13 +372,13 @@ export default function RadioPlayer() {
               </button>
             </div>
 
-            {/* Volume button — desktop only, right side */}
-            <div className="hidden md:flex items-center gap-2">
+            {/* Volume — desktop only, absolute right: button then slider expands rightward */}
+            <div className="absolute right-0 hidden md:flex items-center gap-2">
               <button
                 onClick={() => setVolumeOpen(o => !o)}
                 aria-label={volumeOpen ? 'Close volume' : 'Open volume'}
                 aria-expanded={volumeOpen}
-                className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors duration-200 ${
+                className={`w-8 h-8 rounded-full border flex-shrink-0 flex items-center justify-center transition-colors duration-200 ${
                   volumeOpen
                     ? 'border-accent text-accent bg-accent/10'
                     : 'border-border-light text-muted hover:text-cream hover:border-muted'
@@ -397,6 +386,13 @@ export default function RadioPlayer() {
               >
                 <VolumeIcon volume={volume} className="" />
               </button>
+              <div
+                className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                  volumeOpen ? 'max-w-[120px] opacity-100' : 'max-w-0 opacity-0'
+                }`}
+              >
+                <VolumeSlider volume={volume} onChange={handleVolumeChange} className="w-[110px]" />
+              </div>
             </div>
           </div>
 
