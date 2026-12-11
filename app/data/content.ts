@@ -124,12 +124,13 @@ export const roles: Role[] = [
     current: true,
     stats: [
       { value: "10.8M", label: "avg monthly views on Untapped, 2026" },
-      { value: "Top 2", label: "months in HP’s social history, his first two" },
+      { value: "Record", label: "my first two months were HP’s two biggest ever on social" },
     ],
     bullets: [
-      "Leads social for Untapped with Spencer Matthews; previously High Performance Podcast and HP Business.",
-      "Finds the standout moments in long-form interviews, then cuts, hooks and captions them for Instagram, Facebook and TikTok.",
-      "Tracks reach, watch time and retention in Meta Business Suite and TikTok Studio to shape what gets made next.",
+      "Lead social for Untapped, Spencer Matthews’ running podcast; previously the High Performance Podcast and HP Business.",
+      "Turn standout interview moments into short-form videos, with the concept, hook and captions, edited in Premiere Pro, OpusClip and Canva.",
+      "Research guests and talking points for episode briefs, and work with the hosts on social-first ideas.",
+      "Track growth, watch time, retention and reach in Meta Business Suite and TikTok Studio to shape what gets made next.",
     ],
   },
   {
@@ -144,14 +145,16 @@ export const roles: Role[] = [
     dates: "Feb – May 2026",
     org: "The Spurs Web",
     role: "Freelance writer",
-    bullets: ["Pitched, researched and wrote SEO-optimised articles around matches and club news."],
+    bullets: [
+      "Pitched and wrote original, SEO-optimised articles to deadline on matches and club news.",
+    ],
   },
   {
     dates: "Dec 2025 – Jan 2026",
     org: "Daily Mail Sport",
     role: "Work experience",
     bullets: [
-      "Wrote and published digital sports articles and contributed to live blogs during breaking news.",
+      "Wrote and published sports articles and live blogs, updating stories with editors as news broke.",
     ],
   },
 ];
@@ -173,12 +176,16 @@ export const education = [
 
 export const skills = [
   {
-    group: "Video & creative",
-    items: ["Premiere Pro", "OpusClip", "Canva", "Audition", "9:16 editing"],
+    group: "Social & publishing",
+    items: ["Meta Business Suite", "TikTok Studio", "Instagram", "TikTok", "Facebook", "YouTube"],
   },
   {
-    group: "Social & analytics",
-    items: ["Meta Business Suite", "TikTok Studio", "Watch time", "Retention", "Reach"],
+    group: "Analytics",
+    items: ["Follower growth", "Watch time", "Retention", "Reach", "Engagement"],
+  },
+  {
+    group: "Video & creative",
+    items: ["Premiere Pro", "OpusClip", "Canva", "Audition", "9:16 video"],
   },
   {
     group: "Editorial",

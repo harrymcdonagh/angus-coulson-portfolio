@@ -19,11 +19,11 @@ function Portrait({ className, sizes }: { className: string; sizes: string }) {
   return (
     <div className={`zoom-frame relative aspect-square border-[2.5px] border-ink ${className}`}>
       <Image
-        src="/images/profile.jpg"
+        src="/images/headshot-cropped.jpg"
         alt="Angus Coulson"
         fill
         sizes={sizes}
-        className="object-cover object-[50%_20%]"
+        className="object-cover object-[50%_10%]"
       />
     </div>
   );

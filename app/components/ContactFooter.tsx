@@ -18,7 +18,7 @@ export default function ContactFooter() {
         </div>
 
         <div className="flex min-w-0 flex-col gap-5 md:flex-[999_1_520px] md:gap-6">
-          <h2 className="m-0 text-xl font-extrabold md:text-[22px]">Got a show that needs clipping?</h2>
+          <h2 className="sr-only">Contact</h2>
           <a
             href={`mailto:${EMAIL}`}
             className="font-display text-[25px] leading-[1.05] font-extrabold tracking-[-0.02em] [overflow-wrap:anywhere] text-white no-underline decoration-sun decoration-[3px] hover:underline md:text-[clamp(32px,4vw,54px)] md:tracking-[-0.04em]"
@@ -27,7 +27,7 @@ export default function ContactFooter() {
           </a>
           <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:gap-3.5">
             <a href={`mailto:${EMAIL}`} className={`${btn} bg-cornflower font-extrabold`}>
-              Email Angus
+              Email me
             </a>
             <a
               href={LINKEDIN}

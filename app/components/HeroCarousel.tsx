@@ -8,6 +8,7 @@ import { type Clip, type ShowId, formatFull } from "../data/clips";
 import { claimPlayback, onPlaybackClaim } from "../lib/playback";
 import CountUp from "./CountUp";
 import LogoSlot from "./LogoSlot";
+import PlatformIcon from "./PlatformIcon";
 import type { LogoAsset } from "../data/brands";
 
 type ShowLogos = Record<ShowId, { name: string; logo: LogoAsset | null; icon: LogoAsset | null }>;
@@ -175,7 +176,7 @@ export default function HeroCarousel({ clips, logos }: { clips: Clip[]; logos: S
           if (Math.abs(info.offset.x) < 40 || Math.abs(info.offset.x) < Math.abs(info.offset.y)) return;
           go(info.offset.x < 0 ? 1 : -1);
         }}
-        className="relative h-[400px] w-full touch-pan-y [--aw:212px] [--edge:-10px] [--nw:150px] md:h-[600px] md:w-[400px] md:[--aw:300px] md:[--edge:0px] md:[--nw:190px] md:[grid-area:stage]"
+        className="relative -mx-5 h-[calc(var(--aw)*16/9+32px)] w-[calc(100%+40px)] touch-pan-y overflow-x-clip [--aw:min(236px,62vw)] [--edge:-44px] [--nw:150px] md:mx-0 md:h-[600px] md:w-[400px] md:overflow-x-visible md:[--aw:300px] md:[--edge:0px] md:[--nw:190px] md:[grid-area:stage]"
       >
         <div
           aria-hidden="true"
@@ -196,7 +197,7 @@ export default function HeroCarousel({ clips, logos }: { clips: Clip[]; logos: S
                 src={clip.poster}
                 alt=""
                 fill
-                sizes="(min-width: 768px) 300px, 212px"
+                sizes="(min-width: 768px) 300px, 236px"
                 preload={i === 0}
                 className="object-cover"
               />
@@ -272,29 +273,49 @@ export default function HeroCarousel({ clips, logos }: { clips: Clip[]; logos: S
       </div>
 
       {/* Stats card */}
-      <div className="mt-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-end gap-x-4 gap-y-1.5 rounded-3xl border-[2.5px] border-ink bg-white px-5 py-[18px] shadow-pop-5 md:mt-0 md:flex md:flex-col md:items-stretch md:gap-3.5 md:self-center md:rounded-[28px] md:p-6 md:shadow-pop-6 md:[grid-area:stats]">
-        {showLogo.icon ? (
-          // The show's white icon on an ink chip (the card itself is white).
-          <div className="col-span-full flex size-[38px] items-center justify-center rounded-[10px] border-2 border-ink bg-ink p-1.5 md:size-12 md:rounded-xl md:p-2">
-            <LogoSlot name={showLogo.name} logo={showLogo.icon} />
+      <div className="mt-1.5 flex w-full flex-col overflow-hidden rounded-3xl border-[2.5px] border-ink bg-white shadow-pop-5 md:mt-0 md:self-center md:rounded-[28px] md:shadow-pop-6 md:[grid-area:stats]">
+        {/* Show + clip */}
+        <div className="flex items-center gap-3 px-5 pt-[18px] md:flex-col md:items-start md:gap-3.5 md:px-6 md:pt-6">
+          {showLogo.icon ? (
+            // The show's white icon on an ink chip (the card itself is white).
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-ink p-1.5 md:size-12 md:p-2">
+              <LogoSlot name={showLogo.name} logo={showLogo.icon} />
+            </div>
+          ) : showLogo.logo ? (
+            <div className="h-10 w-[120px] shrink-0 md:h-12">
+              <LogoSlot name={showLogo.name} logo={showLogo.logo} className="object-left" />
+            </div>
+          ) : (
+            <div className="size-10 shrink-0 overflow-hidden rounded-xl border-2 border-dashed border-ink bg-cream text-[10px] font-bold md:size-12">
+              <LogoSlot name={showLogo.name} logo={null} placeholderLabel="Logo" />
+            </div>
+          )}
+          <div className="flex min-h-[2.3em] min-w-0 items-center font-display text-xl leading-[1.15] font-extrabold tracking-[-0.02em] md:min-h-[3.45em] md:items-start md:text-2xl">
+            {/* Non-breaking hyphens keep words like "call-up" whole. */}
+            {active.title?.replace(/-/g, "\u2011")}
           </div>
-        ) : showLogo.logo ? (
-          <div className="col-span-full h-[38px] w-[150px] md:h-12 md:w-[180px]">
-            <LogoSlot name={showLogo.name} logo={showLogo.logo} className="object-left" />
-          </div>
-        ) : (
-          <div className="col-span-full h-[38px] w-[120px] overflow-hidden rounded-[10px] border-2 border-dashed border-ink bg-cream text-xs font-bold md:h-12 md:w-[150px] md:rounded-xl">
-            <LogoSlot name={showLogo.name} logo={null} placeholderLabel="Logo" />
-          </div>
-        )}
-        <div className="font-display text-xl leading-[1.2] font-extrabold md:text-2xl md:leading-[1.15] md:tracking-[-0.02em]">
-          {active.title}
         </div>
-        <div className="text-right font-display text-[52px] leading-[0.9] font-extrabold tracking-[-0.04em] tabular md:text-left md:text-[88px]">
-          <CountUp value={views} />
-        </div>
-        <div className="col-span-full text-sm text-ink-soft tabular md:-mt-1.5">
-          {formatFull(views)} views · {active.platforms.join(" · ")}
+
+        {/* Views across platforms, centred */}
+        <div className="mt-4 flex flex-col items-center gap-3 border-t-[2.5px] border-ink bg-sky px-5 pt-5 pb-5 text-center md:mt-5 md:gap-3.5 md:px-6 md:pt-6 md:pb-6">
+          <div className="font-display text-[64px] leading-[0.85] font-extrabold tracking-[-0.04em] tabular md:text-[88px]">
+            <CountUp value={views} />
+          </div>
+          <div className="flex items-center gap-2.5 md:flex-col md:gap-2">
+            <span className="text-[15px] font-semibold whitespace-nowrap">views across</span>
+            <ul aria-label="Platforms" className="m-0 flex list-none items-center gap-1.5 p-0">
+              {active.platforms.map((p) => (
+                <li
+                  key={p}
+                  title={p}
+                  className="flex size-9 items-center justify-center rounded-full border-2 border-ink bg-white"
+                >
+                  <PlatformIcon platform={p} size={18} strokeWidth={2.25} />
+                  <span className="sr-only">{p}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
 

@@ -48,26 +48,26 @@ function clip(
 
 export const clips: Clip[] = [
   // High Performance
-  clip("dan-burn", "Dan Burn", "high-performance", 4_100_000, "4.1M", ALL),
+  clip("dan-burn", "Dan Burn on his World Cup call-up", "high-performance", 4_100_000, "4.1M", ALL),
   clip("michael-owen-blind-ranking", "Michael Owen’s blind ranking", "high-performance", 3_800_000, "3.8M", ALL),
-  clip("owen-hargreaves-cr7", "Owen Hargreaves on CR7", "high-performance", 3_700_000, "3.7M", ALL),
+  clip("owen-hargreaves-cr7", "Owen Hargreaves on Ronaldo", "high-performance", 3_700_000, "3.7M", ALL),
   clip("geir-jordet-england-penalties", "Geir Jordet on England penalties", "high-performance", 3_000_000, "3M", ALL),
-  clip("yaya-toure", "Yaya Touré", "high-performance", 2_700_000, "2.7M", ALL),
+  clip("yaya-toure", "Yaya Touré on Agüero’s title winner", "high-performance", 2_700_000, "2.7M", ALL),
   clip("gareth-southgate-england-fans", "Gareth Southgate on England fans", "high-performance", 2_000_000, "2M", ALL),
   clip("luke-onien-premier-league-debut", "Luke O’Nien on his Premier League debut", "high-performance", 1_300_000, "1.3M", ALL),
 
   // HP Business
   clip("paul-gilroy-man-city", "Paul Gilroy on Man City", "hp-business", 237_000, "237K", IG),
-  clip("brentford", "Brentford", "hp-business", 129_000, "129K", IG),
-  clip("paul-gilroy-city-could-lose", "Paul Gilroy: how much City could lose", "hp-business", 125_000, "125K", IG),
+  clip("brentford", "Why Brentford appointed Keith Andrews", "hp-business", 129_000, "129K", IG),
+  clip("paul-gilroy-city-could-lose", "Paul Gilroy on what City could lose", "hp-business", 125_000, "125K", IG),
   clip("kieran-maguire-man-city", "Kieran Maguire on Man City", "hp-business", 118_000, "118K", IG),
 
-  // Untapped — titles and view counts still to be supplied
-  clip("untapped-2", null, "untapped", null, null, ALL),
-  clip("untapped-3", null, "untapped", null, null, ALL),
-  clip("untapped-4", null, "untapped", null, null, ALL),
-  clip("untapped-5", null, "untapped", null, null, ALL),
-  clip("untapped-6", null, "untapped", null, null, ALL),
+  // Untapped
+  clip("untapped-2", "Bronson Hearn-Smith on going viral at 15", "untapped", 1_200_000, "1.2M", ALL),
+  clip("untapped-3", "4 things that will disqualify you in a marathon", "untapped", 1_300_000, "1.3M", ALL),
+  clip("untapped-4", "Hugo Fry’s 5K time shocks Spencer", "untapped", 559_000, "559K", ALL),
+  clip("untapped-5", "The Olympian who hasn’t stretched in 10 years", "untapped", 467_000, "467K", ALL),
+  clip("untapped-6", "3 tips for your first marathon", "untapped", 378_000, "378K", ALL),
 ];
 
 export function clipsForShow(show: ShowId): Clip[] {
@@ -86,7 +86,7 @@ export const rankedClips: Clip[] = clips
 /** The hero carousel: top five by views. */
 export const heroClips: Clip[] = rankedClips.slice(0, 5);
 
-/** 21,209,000 across the 11 clips with figures. */
+/** 25,113,000 across the 16 clips with figures. */
 export const allClipViews = totalViews(rankedClips);
 
 /* ------------------------------------------------------------------ */

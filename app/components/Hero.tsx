@@ -2,8 +2,8 @@ import { allClipViews, heroClips, rankedClips, type ShowId } from "../data/clips
 import { getBrand, type LogoAsset } from "../data/brands";
 import HeroCarousel from "./HeroCarousel";
 
-const viewsHeadline = `${Math.floor(allClipViews / 1_000_000)}M+ views`; // "21M+ views"
-const clipCount = rankedClips.length; // 11
+const viewsHeadline = `${Math.floor(allClipViews / 1_000_000)}M+ views`; // "25M+ views"
+const clipCount = rankedClips.length; // 16
 
 function Buttons({ stacked = false }: { stacked?: boolean }) {
   const base =

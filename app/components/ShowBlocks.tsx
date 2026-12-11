@@ -6,6 +6,7 @@ import {
   type ShowId,
 } from "../data/clips";
 import { getBrand } from "../data/brands";
+import ClipRow from "./ClipRow";
 import ClipTile from "./ClipTile";
 
 interface ShowBlock {
@@ -41,7 +42,7 @@ const blocks: ShowBlock[] = [
   {
     id: "high-performance",
     name: "The High Performance Podcast",
-    line: "His first two months on its socials were the two biggest in the brand’s history.",
+    line: "My first two months on its socials were the two biggest in the brand’s history.",
     stat: formatCompact(totalViews(hp)), // 20.6M
     statLabel: `views from ${hp.length} clips`,
     bg: "bg-cornflower",
@@ -69,15 +70,20 @@ export default function ShowBlocks() {
       aria-labelledby="clips-title"
       className="mx-auto flex max-w-[1200px] flex-col gap-6 pt-14 pb-6 md:gap-7 md:px-10 md:pt-24 md:pb-12"
     >
-      <h2
-        id="clips-title"
-        className="m-0 px-5 text-4xl leading-[1.05] font-extrabold tracking-[-0.035em] md:mb-3 md:px-0 md:text-6xl md:tracking-[-0.04em]"
-      >
-        Clips, show by show{" "}
-        <span className="hidden rounded-full border-[2.5px] border-ink bg-sun px-3 py-1.5 align-middle font-sans text-lg font-bold tracking-normal md:inline-block">
-          short form
-        </span>
-      </h2>
+      <div className="flex flex-col gap-2 px-5 md:mb-3 md:gap-3 md:px-0">
+        <h2
+          id="clips-title"
+          className="m-0 text-4xl leading-[1.05] font-extrabold tracking-[-0.035em] md:text-6xl md:tracking-[-0.04em]"
+        >
+          Clips, show by show{" "}
+          <span className="hidden rounded-full border-[2.5px] border-ink bg-sun px-3 py-1.5 align-middle font-sans text-lg font-bold tracking-normal md:inline-block">
+            short form
+          </span>
+        </h2>
+        <p className="m-0 max-w-[560px] text-[17px] leading-normal text-ink-soft md:text-xl md:leading-[1.55]">
+          A selection of my most popular clips from each show.
+        </p>
+      </div>
 
       {blocks.map((block) => {
         const list = clipsForShow(block.id);
@@ -132,8 +138,8 @@ export default function ShowBlocks() {
               </div>
             </div>
 
-            {/* Phone: horizontal snap row. Desktop: grid. */}
-            <div
+            {/* Phone: horizontal snap row with a scroll bar. Desktop: grid. */}
+            <ClipRow
               className={`scroll-row flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 after:block after:w-2 after:shrink-0 after:content-[''] md:grid md:after:hidden md:snap-none md:overflow-visible md:p-0 ${block.tileMin}`}
             >
               {list.map((clip, i) => (
@@ -144,7 +150,7 @@ export default function ShowBlocks() {
                   tone={isUntapped ? "bg-white" : tones[i % tones.length]}
                 />
               ))}
-            </div>
+            </ClipRow>
           </article>
         );
       })}

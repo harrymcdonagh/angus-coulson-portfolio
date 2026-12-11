@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Inter } from "next/font/google";
 import "./globals.css";
+import { allClipViews, rankedClips } from "./data/clips";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -18,7 +19,7 @@ const inter = Inter({
 
 const title = "Angus Coulson — Social producer for podcasts and sport";
 const description =
-  "Angus Coulson works across podcasts, turning long-form conversations and big moments into short-form social content. His top 11 clips have generated 21M+ views.";
+  `I work across podcasts, turning long-form conversations and big moments into short-form social content. My top ${rankedClips.length} clips have generated ${Math.floor(allClipViews / 1_000_000)}M+ views.`;
 
 export const viewport: Viewport = {
   themeColor: "#fff6e9",
