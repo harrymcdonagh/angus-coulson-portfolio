@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { dailyMailFeatures, moreWriting, timesFeature } from "../data/content";
+import { getBrand } from "../data/brands";
 
 const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>;
 
@@ -89,7 +90,7 @@ export default function Writing() {
               {times.title}
             </h3>
             <div className="text-[13px] font-bold">
-              {times.outlet} · {times.date} · Byline
+              {times.outlet} · {times.date} · In print
             </div>
             <p className="m-0 hidden text-[15px] leading-normal font-medium md:block">
               {times.standfirst}
@@ -135,34 +136,55 @@ export default function Writing() {
       <div className="rounded-[22px] border-[2.5px] border-ink bg-white px-4 py-1 md:rounded-[28px] md:px-7 md:py-2">
         <h3 className="sr-only">More writing</h3>
         <ul className="m-0 list-none p-0">
-          {moreWriting.map((a) => (
+          {moreWriting.map((a) => {
+            const { logo } = getBrand(a.brand);
+            return (
             <li key={a.url} className="border-b-2 border-divider last:border-b-0">
               <a
                 href={a.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group grid grid-cols-[minmax(0,1fr)_36px] items-center gap-x-3 gap-y-1 py-3.5 no-underline md:grid-cols-[180px_minmax(0,1fr)_44px] md:gap-5 md:py-[18px]"
+                className="group grid grid-cols-[48px_minmax(0,1fr)_36px] items-center gap-x-3 gap-y-1 py-3.5 no-underline md:grid-cols-[180px_84px_minmax(0,1fr)_44px] md:gap-5 md:py-[18px]"
               >
-                <span className="col-start-1 row-start-2 flex gap-1 text-xs font-bold text-ink-muted md:col-auto md:row-auto md:flex-col md:gap-0.5 md:font-normal">
+                {/* Publication logo: between the publication and the title on desktop,
+                    beside the title and meta on phones. Decorative: the name is in text. */}
+                <span
+                  aria-hidden="true"
+                  className="col-start-1 row-span-2 row-start-1 flex h-9 items-center justify-center md:col-start-2 md:row-span-1 md:h-10"
+                >
+                  {logo && (
+                    // eslint-disable-next-line @next/next/no-img-element -- small static logo, intrinsic size set
+                    <img
+                      src={logo.src}
+                      width={logo.width}
+                      height={logo.height}
+                      alt=""
+                      loading="lazy"
+                      className="max-h-full w-auto max-w-full object-contain"
+                    />
+                  )}
+                </span>
+                <span className="col-start-2 row-start-2 flex gap-1 text-xs font-bold text-ink-muted md:col-start-1 md:row-start-1 md:flex-col md:gap-0.5 md:font-normal">
                   <span className="md:text-sm md:font-extrabold md:text-ink">{a.outlet}</span>
                   <span aria-hidden="true" className="md:hidden">
                     ·
                   </span>
                   <span>{a.date}</span>
                 </span>
-                <span className="col-start-1 row-start-1 text-[15px] leading-[1.35] font-semibold transition-colors duration-200 group-hover:text-royal md:col-auto md:row-auto md:text-[17px]">
+                <span className="col-start-2 row-start-1 text-[15px] leading-[1.35] font-semibold transition-colors duration-200 group-hover:text-royal md:col-start-3 md:row-start-1 md:text-[17px]">
                   {a.title}
                   <NewTab />
                 </span>
                 <span
                   aria-hidden="true"
-                  className="col-start-2 row-span-2 row-start-1 flex size-9 items-center justify-center rounded-xl border-2 border-ink bg-sun transition-transform duration-200 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5 md:col-auto md:row-auto md:row-span-1 md:size-11 md:rounded-[14px]"
+                  className="col-start-3 row-span-2 row-start-1 flex size-9 items-center justify-center rounded-xl border-2 border-ink bg-sun transition-transform duration-200 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5 md:col-start-4 md:row-span-1 md:row-start-1 md:size-11 md:rounded-[14px]"
                 >
                   <ArrowUpRight size={18} strokeWidth={2.5} />
                 </span>
               </a>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </div>
     </section>

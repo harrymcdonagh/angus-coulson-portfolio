@@ -7,7 +7,9 @@ export type BrandId =
   | ShowId
   | "the-times"
   | "daily-mail-sport"
-  | "the-spurs-web";
+  | "the-spurs-web"
+  | "concrete-uea"
+  | "uea-journalism";
 
 export interface LogoAsset {
   src: string;
@@ -25,14 +27,16 @@ export interface Brand {
   icon: LogoAsset | null;
 }
 
-/** Logo band order. */
-const BRAND_LIST: { id: BrandId; name: string }[] = [
+/** Logo band order. `inBand: false` brands only appear next to their articles. */
+const BRAND_LIST: { id: BrandId; name: string; inBand?: false }[] = [
   { id: "untapped", name: "Untapped" },
   { id: "high-performance", name: "High Performance" },
   { id: "hp-business", name: "High Performance Business" },
   { id: "the-times", name: "The Times" },
   { id: "daily-mail-sport", name: "Daily Mail Sport" },
   { id: "the-spurs-web", name: "The Spurs Web" },
+  { id: "concrete-uea", name: "Concrete" },
+  { id: "uea-journalism", name: "UEA Journalism", inBand: false },
 ];
 
 const EXTENSIONS = ["svg", "png", "webp"];
@@ -70,14 +74,20 @@ function resolveAsset(name: string): LogoAsset | null {
   return null;
 }
 
-export function getBrands(): Brand[] {
-  return BRAND_LIST.map((b) => ({
-    ...b,
+function toBrand(b: (typeof BRAND_LIST)[number]): Brand {
+  return {
+    id: b.id,
+    name: b.name,
     logo: resolveAsset(b.id),
     icon: resolveAsset(`${b.id}-icon-white`),
-  }));
+  };
+}
+
+/** Brands shown in the "Produced for & published in" band, in order. */
+export function getBrands(): Brand[] {
+  return BRAND_LIST.filter((b) => b.inBand !== false).map(toBrand);
 }
 
 export function getBrand(id: BrandId): Brand {
-  return getBrands().find((b) => b.id === id)!;
+  return toBrand(BRAND_LIST.find((b) => b.id === id)!);
 }

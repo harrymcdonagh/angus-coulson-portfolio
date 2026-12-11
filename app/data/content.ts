@@ -2,6 +2,8 @@
 /*  Writing, experience and contact content (copy from the design).   */
 /* ------------------------------------------------------------------ */
 
+import type { BrandId } from "./brands";
+
 export const EMAIL = "anguscoulson1@gmail.com";
 export const LINKEDIN = "https://www.linkedin.com/in/angus-coulson-34701435b/";
 
@@ -16,7 +18,7 @@ export interface FeaturedArticle {
   imagePosition?: string;
 }
 
-/** The Times feature. Headline, standfirst, link and image still to come. */
+/** The Times feature, published in print (no online link). Headline, standfirst and image still to come. */
 export const timesFeature = {
   outlet: "The Times",
   date: "April 2026",
@@ -47,33 +49,44 @@ export const dailyMailFeatures: (FeaturedArticle & { tone: "royal" | "aqua" })[]
   },
 ];
 
-export const moreWriting = [
+export const moreWriting: {
+  outlet: string;
+  brand: BrandId;
+  date: string;
+  title: string;
+  url: string;
+}[] = [
   {
     outlet: "The Spurs Web",
+    brand: "the-spurs-web",
     date: "2026",
     title: "10 players Tottenham should move on to raise £120m summer war chest",
     url: "https://www.spurs-web.com/spurs-news/10-players-tottenham-should-look-to-move-on-to-raise-120m-this-summer/",
   },
   {
     outlet: "The Spurs Web",
+    brand: "the-spurs-web",
     date: "2026",
     title: "Cristian Romero out, Luka Vuskovic in? Why Tottenham need a defensive change",
     url: "https://www.spurs-web.com/tottenham-hotspur-fan-articles/cristian-romero-out-luka-vuskovic-in-why-tottenham-need-a-defensive-change/",
   },
   {
     outlet: "The Spurs Web",
+    brand: "the-spurs-web",
     date: "2026",
     title: "Mauricio Pochettino’s iconic 2016/17 Tottenham team: Where are they now?",
     url: "https://www.spurs-web.com/spurs-news/mauricio-pochettinos-iconic-2016-17-tottenham-team-where-are-they-now/",
   },
   {
     outlet: "Concrete UEA",
+    brand: "concrete-uea",
     date: "Nov 2025",
     title: "Foreign students exploited by housing agencies",
     url: "https://concreteuea.co.uk/2025/11/19/foreign-students-exploited-by-housing-agencies/",
   },
   {
     outlet: "UEA Journalism",
+    brand: "uea-journalism",
     date: "Jan 2026",
     title: "Norwich City 5–0 West Brom: post-match report",
     url: "https://ueajournalism.com/2026/01/21/it-is-a-generational-result-norwich-city-fans-delighted-with-5-0-win/",

@@ -15,11 +15,11 @@ export default function LogoBand() {
         >
           Produced for &amp; published in
         </h2>
-        <ul className="m-0 grid list-none grid-cols-2 gap-2.5 p-0 sm:grid-cols-3 md:grid-cols-[repeat(auto-fit,minmax(150px,1fr))] md:gap-3">
+        <ul className="m-0 grid list-none grid-cols-2 gap-2.5 p-0 sm:grid-cols-4 md:gap-3 lg:grid-cols-7">
           {brands.map((b) => (
             <li
               key={b.id}
-              className={`h-[58px] overflow-hidden rounded-[14px] border-2 border-ink bg-white text-[13px] font-semibold md:h-[72px] md:rounded-[18px] md:border-[2.5px] ${
+              className={`h-[58px] overflow-hidden rounded-[14px] max-sm:last:odd:col-span-2 border-2 border-ink bg-white text-[13px] font-semibold md:h-[72px] md:rounded-[18px] md:border-[2.5px] ${
                 !b.logo
                   ? "border-dashed"
                   : // Squarer marks (crest, badge) get less padding so they read at tile size.
