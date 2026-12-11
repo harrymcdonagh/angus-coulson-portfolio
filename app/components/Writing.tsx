@@ -144,7 +144,7 @@ export default function Writing() {
                 href={a.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group grid grid-cols-[48px_minmax(0,1fr)_36px] items-center gap-x-3 gap-y-1 py-3.5 no-underline md:grid-cols-[180px_84px_minmax(0,1fr)_44px] md:gap-5 md:py-[18px]"
+                className="group grid grid-cols-[48px_minmax(0,1fr)_36px] items-center gap-x-3 gap-y-1 py-3.5 no-underline md:grid-cols-[128px_56px_minmax(0,1fr)_44px] md:gap-x-3 md:py-[18px]"
               >
                 {/* Publication logo: between the publication and the title on desktop,
                     beside the title and meta on phones. Decorative: the name is in text. */}
@@ -177,7 +177,7 @@ export default function Writing() {
                 </span>
                 <span
                   aria-hidden="true"
-                  className="col-start-3 row-span-2 row-start-1 flex size-9 items-center justify-center rounded-xl border-2 border-ink bg-sun transition-transform duration-200 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5 md:col-start-4 md:row-span-1 md:row-start-1 md:size-11 md:rounded-[14px]"
+                  className="col-start-3 row-span-2 row-start-1 flex size-9 items-center justify-center rounded-xl border-2 border-ink bg-sun transition-transform duration-200 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5 md:col-start-4 md:row-span-1 md:row-start-1 md:ml-2 md:size-11 md:rounded-[14px]"
                 >
                   <ArrowUpRight size={18} strokeWidth={2.5} />
                 </span>

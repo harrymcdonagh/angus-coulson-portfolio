@@ -15,14 +15,14 @@ Angus's Times feature ran in the paper, not online, so the card has no link. It 
 - **Standfirst:** currently `[One-line standfirst for the Times feature]`
 - **Image:** a photo or scan of the printed page would make the strongest feature image (16:9 crop).
 
-## Article images (2 still needed)
+## Article images (1 still needed)
 
 These are currently coloured placeholder tiles. Add the files to `public/images/articles/` and set `image` (and optionally `imagePosition` for the crop) in `app/data/content.ts`.
 
 | Article | Suggested size |
 |---|---|
 | The Times feature | 1600×900 (16:9): a photo or scan of the printed page |
-| Daily Mail: World Cup-winning captain in Uzbekistan… | 1200×600 (2:1) |
+| ~~Daily Mail: World Cup-winning captain in Uzbekistan…~~ | Done: `public/images/articles/world-cup.png` |
 | ~~Daily Mail: Morgan Rogers earns a spot in attack…~~ | Done: `public/images/articles/morgan-rogers.jpg` |
 
 ## Untapped clips

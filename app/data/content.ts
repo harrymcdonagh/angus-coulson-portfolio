@@ -35,7 +35,8 @@ export const dailyMailFeatures: (FeaturedArticle & { tone: "royal" | "aqua" })[]
     title:
       "The World Cup-winning captain in Uzbekistan, the Premier League cult hero managing Pakistan…",
     url: "https://www.dailymail.co.uk/sport/football/article-15302859/The-World-Cup-winning-captain-Uzbekistan-Premier-League-cult-hero-managing-Pakistan-Man-United-treble-winner-charge-Trinidad-Tobago-legends-managing-unexpected-roles.html",
-    image: null,
+    image: "/images/articles/world-cup.png",
+    imagePosition: "56% 22%",
     tone: "royal",
   },
   {
