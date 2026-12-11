@@ -5,8 +5,8 @@ import { dailyMailFeatures, moreWriting, timesFeature } from "../data/content";
 const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>;
 
 /**
- * Article image. Real images start greyscale and turn to colour on hover
- * of the parent card (.group). Without an image, a labelled placeholder.
+ * Article image, in full colour (zooms slightly on hover of the card).
+ * Without an image, a labelled placeholder.
  */
 function ArticleImage({
   src,
@@ -36,7 +36,7 @@ function ArticleImage({
           fill
           sizes="(min-width: 768px) 600px, 100vw"
           style={position ? { objectPosition: position } : undefined}
-          className="object-cover grayscale transition-[filter,transform] duration-250 ease-out-expo group-hover:grayscale-0 [@media(hover:none)]:grayscale-0"
+          className="object-cover"
         />
       ) : (
         label && (

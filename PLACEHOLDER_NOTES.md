@@ -18,7 +18,7 @@ In `app/data/content.ts`, under `timesFeature`:
 
 ## Article images (2 still needed)
 
-These are currently coloured placeholder tiles. Add the files to `public/images/articles/` and set `image` (and optionally `imagePosition` for the crop) in `app/data/content.ts`. Real images show in greyscale and turn to colour on hover. On touch screens they're always in colour.
+These are currently coloured placeholder tiles. Add the files to `public/images/articles/` and set `image` (and optionally `imagePosition` for the crop) in `app/data/content.ts`.
 
 | Article | Suggested size |
 |---|---|
