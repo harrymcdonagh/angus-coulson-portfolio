@@ -37,13 +37,16 @@ Deploys on Vercel as a static Next.js site. Push to GitHub, and Vercel builds ea
 | Brand list and logo lookup | `app/data/brands.ts` |
 | Section components | `app/components/` |
 | One-player-at-a-time coordination (hero, tiles, radio) | `app/lib/playback.ts` |
-| Clip videos (540×960 H.264, faststart) and poster frames | `public/clips/`, `public/clips/posters/` |
+| Clip videos: 540×960 web encodes for tiles and the hero | `public/clips/` |
+| Original 720×1280 clips for the expanded player | `public/clips/hd/` |
+| Poster frames | `public/clips/posters/` |
 
 ### Adding or changing a clip
 
 1. Encode it: `ffmpeg -i in.mp4 -vf scale=540:960 -c:v libx264 -crf 26 -preset veryfast -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k public/clips/<slug>.mp4`
-2. Make the poster: `ffmpeg -ss 1 -i public/clips/<slug>.mp4 -frames:v 1 -q:v 4 public/clips/posters/<slug>.jpg`
-3. Add an entry to `clips` in `app/data/clips.ts`. The hero carousel always shows the top five by views, and the show totals update automatically.
+2. Copy the original into the HD folder without re-encoding: `ffmpeg -i in.mp4 -map 0 -c copy -map_metadata -1 -movflags +faststart public/clips/hd/<slug>.mp4`
+3. Make the poster: `ffmpeg -ss 1 -i public/clips/<slug>.mp4 -frames:v 1 -q:v 4 public/clips/posters/<slug>.jpg`
+4. Add an entry to `clips` in `app/data/clips.ts`. The hero carousel always shows the top five by views, and the show totals update automatically.
 
 Raw source videos go in `public/vids/`, which is git-ignored.
 

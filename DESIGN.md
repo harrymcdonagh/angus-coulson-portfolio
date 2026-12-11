@@ -259,7 +259,9 @@ Depth comes from structural, hard shadows that are offset down and right, in ink
 
 **Show block:** a colour slab (aqua, cornflower or sky) with a 36px radius and an 8px shadow. The header has the show name, a role line and a big stat with its label. Below it sits a grid of clip tiles (rows on phones).
 
-**Clip tile:** a 9:16 poster with a white view badge at the bottom left and a centred play disc. The title sits under the tile and is a real title, not a caption. Clicking plays it inline with controls.
+**Clip tile:** a 9:16 poster with a white view badge at the bottom left and a centred play disc. The title sits under the tile and is a real title, not a caption.
+
+**Expanded player (signature):** clicking a tile lifts its frame out of the grid into a large 9:16 player. It uses a shared-layout spring, so the frame grows from the tile and shrinks back into it. The page dims (ink at 85%), the empty slot keeps a dashed outline, and the player plays the original 720×1280 file with sound and controls. It has a 3px ink border, a 28px radius and an 8px hard shadow, with the title and full view count in white underneath. Escape, the backdrop or the close button closes it, and focus returns to the tile. Under reduced motion it opens without the grow animation.
 
 **Writing:** the Times feature is a sun card, the Daily Mail cards are white with image tiles (compact rows with 96px thumbnails on phones), and the "More writing" list is a white card with divider rows and sun arrow squares.
 

@@ -15,7 +15,10 @@ export interface Clip {
   /** Short display string, e.g. "4.1M". */
   display: string | null;
   platforms: Platform[];
+  /** 540×960 web encode: tiles and the hero carousel. */
   src: string;
+  /** Original 720×1280 file: the expanded player only. */
+  hd: string;
   poster: string;
 }
 
@@ -38,6 +41,7 @@ function clip(
     display,
     platforms,
     src: `/clips/${slug}.mp4`,
+    hd: `/clips/hd/${slug}.mp4`,
     poster: `/clips/posters/${slug}.jpg`,
   };
 }

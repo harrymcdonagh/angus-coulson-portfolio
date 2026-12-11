@@ -43,6 +43,8 @@
     scroll-behavior: smooth;
     scroll-padding-top: 88px;
     overflow-x: clip;
+    /* Opening the clip player locks scroll; keep the gutter so nothing shifts. */
+    scrollbar-gutter: stable;
   }
 
   body {
