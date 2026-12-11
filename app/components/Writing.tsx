@@ -1,11 +1,6 @@
 import Image from "next/image";
-import { ArrowUpRight, Newspaper } from "lucide-react";
-import {
-  dailyMailFeatures,
-  featuredArticle,
-  moreWriting,
-  timesFeature,
-} from "../data/content";
+import { ArrowUpRight } from "lucide-react";
+import { dailyMailFeatures, featuredArticle, moreWriting } from "../data/content";
 import { type BrandId, getBrand } from "../data/brands";
 
 const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>;
@@ -99,7 +94,6 @@ function PubMeta({
 
 export default function Writing() {
   const feature = featuredArticle;
-  const times = timesFeature;
 
   return (
     <section
@@ -175,28 +169,6 @@ export default function Writing() {
           ))}
         </div>
       </div>
-
-      {/* The Times: printed, not online, so this card is not a link */}
-      <article className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-3 rounded-[22px] border-[2.5px] border-ink bg-white p-3 shadow-pop-4 md:grid-cols-[220px_minmax(0,1fr)] md:gap-6 md:rounded-[28px] md:p-3.5 md:shadow-pop-6">
-        <ArticleImage
-          src={times.image}
-          alt=""
-          ground="bg-cream"
-          label="Feature image"
-          className="size-24 rounded-[14px] border-2 md:aspect-[16/10] md:h-auto md:w-full md:rounded-[18px]"
-          hideLabelOnPhone
-        />
-        <div className="flex min-w-0 flex-col items-start gap-1.5 md:gap-2.5 md:py-1">
-          <PubMeta brand={times.brand} outlet={times.outlet} date={times.date} />
-          <h3 className="m-0 font-sans text-[15px] leading-[1.3] font-bold md:font-display md:text-2xl md:leading-[1.15] md:font-extrabold md:tracking-[-0.02em]">
-            {times.title}
-          </h3>
-          <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-ink bg-sun px-2.5 py-1 text-xs leading-tight font-bold md:rounded-full md:text-[13px]">
-            <Newspaper size={14} strokeWidth={2.5} aria-hidden="true" />
-            Printed in The Times, not online
-          </span>
-        </div>
-      </article>
 
       {/* More writing */}
       <div className="rounded-[22px] border-[2.5px] border-ink bg-white px-4 py-1 md:rounded-[28px] md:px-7 md:py-2">

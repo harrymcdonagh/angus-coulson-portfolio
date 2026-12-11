@@ -180,7 +180,7 @@ A cool blue family on warm cream, with one hot accent. No violet, no lavender, a
 - **Sky** (#B5DCFF): the HP Business block, the Experience side panel, the "long form" label.
 
 ### Secondary
-- **Sun** (#FFD66B): the single warm accent. It's used for the "podcasts" highlight, the Times card, the radio play button, the experience stat boxes, the list arrows, the text selection, and the focus ring on royal surfaces.
+- **Sun** (#FFD66B): the single warm accent. It's used for the "podcasts" highlight, the featured article card, the radio play button, the experience stat boxes, the list arrows, the text selection, and the focus ring on royal surfaces.
 - **Aqua** (#7FE0D0): the Untapped block, the "Now" chip and the article image ground.
 
 ### Neutral
@@ -210,7 +210,7 @@ A cool blue family on warm cream, with one hot accent. No violet, no lavender, a
 - **Supporting steps** (all from the approved reference files):
   - The phone menu links (44px).
   - The phone display and stat size (40px).
-  - The Times headline (34px).
+  - The featured article headline (34px).
   - Stat boxes (30px).
   - Timeline and radio titles (26px).
   - The phone footer email (25px).
@@ -239,7 +239,7 @@ Depth comes from structural, hard shadows that are offset down and right, in ink
 - `4px 4px 0 #111827`: buttons and compact phone cards.
 - `5px 5px 0 #111827`: phone cards and blocks.
 - `6px 6px 0 #111827`: medium cards (stats card, Daily Mail cards).
-- `8px 8px 0 #111827`: big blocks (show blocks, the Times card, radio card, hero phone, side panel, footer photo).
+- `8px 8px 0 #111827`: big blocks (show blocks, the featured article card, radio card, hero phone, side panel, footer photo).
 
 **The Lift Rule.** Interactive cards and buttons lift 2px up-left on hover while their shadow grows by 2px. On press they move 2px down-right and the shadow shrinks to 1px. Use 150–250ms with an exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`).
 
@@ -263,7 +263,7 @@ Depth comes from structural, hard shadows that are offset down and right, in ink
 
 **Expanded player (signature):** clicking a tile lifts its frame out of the grid into a large 9:16 player. It uses a shared-layout spring, so the frame grows from the tile and shrinks back into it. The page dims (ink at 85%), the empty slot keeps a dashed outline, and the player plays the original 720×1280 file with sound and controls. It has a 3px ink border, a 28px radius and an 8px hard shadow, with the title and full view count in white underneath. Escape, the backdrop or the close button closes it, and focus returns to the tile. Under reduced motion it opens without the grow animation.
 
-**Writing:** the Times feature is a sun card, the Daily Mail cards are white with image tiles (compact rows with 96px thumbnails on phones), and the "More writing" list is a white card with divider rows and sun arrow squares.
+**Writing:** the featured article is a sun card. Every card and row leads with the publication logo, then the outlet and date, then the title.  the Daily Mail cards are white with image tiles (compact rows with 96px thumbnails on phones), and the "More writing" list is a white card with divider rows and sun arrow squares.
 
 **Radio player:** a royal card with a sun play button, a "Now playing · n of 3" title, a white waveform that doubles as a keyboard-operable seek slider, prev/next controls and volume, plus a cream tracklist where the active row is ink.
 

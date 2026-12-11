@@ -31,7 +31,7 @@ Visitors arrive from a link: an email, an application, LinkedIn or a DM. Many ar
 - Next.js 16 (App Router), React 19, TypeScript, Tailwind v4, `lucide-react`, `motion`. Fully static on Vercel, with no environment variables.
 - Clip videos are self-hosted in `public/clips/` (about 64 MB, 540×960 H.264). All clip data and view totals come from `app/data/clips.ts`.
 - One player at a time across the hero carousel, the clip tiles and the radio player.
-- **Undecided or missing** (don't fabricate): logos for all six brands, the Times feature headline, standfirst, link and image, Daily Mail article images, Untapped clip titles and view counts, and exact Spurs Web article dates.
+- **Undecided or missing** (don't fabricate): Untapped clip titles and view counts.
 
 ## Brand Commitments
 

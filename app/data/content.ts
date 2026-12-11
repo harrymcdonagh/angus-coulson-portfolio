@@ -32,17 +32,6 @@ export const featuredArticle: FeaturedArticle & { standfirst: string } = {
   imagePosition: "50% 35%",
 };
 
-/** The Times feature, published in print (no online link). Headline, standfirst and image still to come. */
-export const timesFeature = {
-  outlet: "The Times",
-  brand: "the-times" as BrandId,
-  date: "April 2026",
-  title: "[Bylined feature headline]",
-  standfirst: "[One-line standfirst for the Times feature]",
-  url: null as string | null,
-  image: null as string | null,
-};
-
 export const dailyMailFeatures: (FeaturedArticle & { tone: "royal" | "aqua" })[] = [
   {
     outlet: "Daily Mail Sport",

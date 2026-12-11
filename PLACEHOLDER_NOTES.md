@@ -8,23 +8,9 @@ These items are still placeholders or unconfirmed. Everything else on the page i
 
 All seven band logos, plus the UEA logo used in the writing list, are in `public/logos/`. They were trimmed or renamed from the originals in `public/images/logos/`. High Performance clips show the white icon on an ink chip in the hero stats card. To replace a logo, drop a new `public/logos/<id>.svg|png|webp`.
 
-## The Times feature (print)
+## Article images: done
 
-Angus's Times feature ran in the paper, not online, so the card has no link. It carries a "Printed in The Times, not online" bubble. Still needed, in `app/data/content.ts` under `timesFeature`:
-- **Headline:** currently `[Bylined feature headline]`
-- **Standfirst:** currently `[One-line standfirst for the Times feature]`
-- **Image:** a photo or scan of the printed page would make the strongest feature image (16:9 crop).
-
-## Article images (1 still needed)
-
-Add the files to `public/images/articles/` and set `image` (and optionally `imagePosition` for the crop) in `app/data/content.ts`.
-
-| Article | Suggested size |
-|---|---|
-| ~~Featured: Spurs Web, "Pochettino to Tudor…"~~ | Done: `poch_mourinho.webp` |
-| The Times feature (`timesFeature`) | 1600×1000: a photo or scan of the printed page |
-| ~~Daily Mail: World Cup-winning captain…~~ | Done |
-| ~~Daily Mail: Morgan Rogers…~~ | Done |
+All writing cards have images in `public/images/articles/`. To change one, set `image` (and optionally `imagePosition` for the crop) in `app/data/content.ts`.
 
 ## Untapped clips
 

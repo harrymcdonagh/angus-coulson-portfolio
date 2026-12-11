@@ -74,7 +74,7 @@ Waivers in `.impeccable/config.json`, each a locked decision from the build brie
 | `hard-offset-shadow` (whole rule) | Locked: the neo-brutalist look uses hard offset shadows with no blur. |
 | `overused-font` = Inter | The brief specifies Inter for body text, paired with Bricolage Grotesque. |
 | `cream-palette` (page scan) | Locked: cream page background. |
-| `nested-cards` (page scan) | Approved design: the Times feature card frames its image in a bordered tile. |
+| `nested-cards` (page scan) | Approved design: the featured article card frames its image in a bordered tile. |
 
 The page-scan waivers are scoped to `http://localhost:3210/`. If you scan on another port, they won't apply until you re-add them.
 
