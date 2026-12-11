@@ -288,7 +288,7 @@ Depth comes from structural, hard shadows that are offset down and right, in ink
 ### Don't:
 - **Don't** introduce violet, lavender or neutral greys. *(Locked.)*
 - **Don't** add fade-in-on-scroll, parallax or blurred or soft shadows.
-- **Don't** auto-advance the carousel.
+- **Don't** auto-advance the carousel on a timer; it moves on only when the playing clip ends.
 - **Don't** let two clips (or a clip and the radio) play at once.
 - **Don't** add one-off hex values in components. Use the tokens in `app/globals.css`.
 - **Don't** invent figures, quotes, testimonials or links.

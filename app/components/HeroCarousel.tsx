@@ -26,23 +26,43 @@ function offsetOf(i: number, index: number, n: number) {
 }
 
 /*
- * Card geometry lives in CSS custom properties so the server render is
- * already correct at every breakpoint:
- *   --aw  active width      --nw  neighbour width     --edge  neighbour inset
- * Phone (b2pp-phone): 212 / 150 / -10.  Desktop (b2pp-design): 300 / 190 / 0.
+ * Every card is the active card's size (--aw) and sits at the stage centre;
+ * roles only change its transform. Moving, tilting and shrinking with one
+ * transform keeps the animation on the compositor, which iOS Safari runs
+ * smoothly (animating width/left alongside it stuttered and jumped there).
+ *
+ *   --aw    card width         --edge  how far a neighbour's outer edge sits
+ *   --tilt  neighbour rotation         past the stage edge
+ *   50cqw   half the stage width (the stage is a size container)
+ *
+ * Neighbours scale to 0.635 of the active card (phone 150/236, desktop 190/300),
+ * so their outer edge is half of that, 31.75% of the card, from their centre.
  */
-const ROLE_CLASSES: Record<"prev" | "active" | "next" | "hidden-prev" | "hidden-next", string> = {
-  active:
-    "z-30 w-(--aw) left-[calc(50%-var(--aw)/2)] -translate-y-1/2 rotate-0 rounded-[28px] md:rounded-[34px] border-[3px] shadow-pop-6 md:shadow-pop-8",
-  prev: "z-20 w-(--nw) left-(--edge) -translate-y-1/2 -rotate-7 md:-rotate-8 rounded-[22px] md:rounded-[26px] border-[2.5px] cursor-pointer",
-  next: "z-20 w-(--nw) left-[calc(100%-var(--nw)-var(--edge))] -translate-y-1/2 rotate-7 md:rotate-8 rounded-[22px] md:rounded-[26px] border-[2.5px] cursor-pointer",
-  "hidden-prev":
-    "z-10 w-(--nw) left-(--edge) -translate-y-1/2 -rotate-12 rounded-[22px] md:rounded-[26px] border-[2.5px] opacity-0 pointer-events-none",
-  "hidden-next":
-    "z-10 w-(--nw) left-[calc(100%-var(--nw)-var(--edge))] -translate-y-1/2 rotate-12 rounded-[22px] md:rounded-[26px] border-[2.5px] opacity-0 pointer-events-none",
+type Role = "prev" | "active" | "next" | "hidden-prev" | "hidden-next";
+
+const NEIGHBOUR_SCALE = 0.635;
+const toLeft = "calc(-50% - 50cqw + var(--edge) + 31.75%)";
+const toRight = "calc(-50% + 50cqw - var(--edge) - 31.75%)";
+
+const ROLE_TRANSFORMS: Record<Role, string> = {
+  active: "translate(-50%, -50%) rotate(0deg) scale(1)",
+  prev: `translate(${toLeft}, -50%) rotate(calc(var(--tilt) * -1)) scale(${NEIGHBOUR_SCALE})`,
+  next: `translate(${toRight}, -50%) rotate(var(--tilt)) scale(${NEIGHBOUR_SCALE})`,
+  "hidden-prev": `translate(${toLeft}, -50%) rotate(-12deg) scale(${NEIGHBOUR_SCALE})`,
+  "hidden-next": `translate(${toRight}, -50%) rotate(12deg) scale(${NEIGHBOUR_SCALE})`,
 };
 
-function roleFor(offset: number) {
+/* Neighbours are drawn at full size then scaled, so their border and radius
+   are set larger to land at 2.5px and 22px (26px desktop) on screen. */
+const ROLE_CLASSES: Record<Role, string> = {
+  active: "z-30 rounded-[28px] md:rounded-[34px] border-[3px] shadow-pop-6 md:shadow-pop-8",
+  prev: "z-20 rounded-[35px] md:rounded-[41px] border-4 cursor-pointer",
+  next: "z-20 rounded-[35px] md:rounded-[41px] border-4 cursor-pointer",
+  "hidden-prev": "z-10 rounded-[35px] md:rounded-[41px] border-4 opacity-0 pointer-events-none",
+  "hidden-next": "z-10 rounded-[35px] md:rounded-[41px] border-4 opacity-0 pointer-events-none",
+};
+
+function roleFor(offset: number): Role {
   if (offset === 0) return "active";
   if (offset === -1) return "prev";
   if (offset === 1) return "next";
@@ -176,7 +196,7 @@ export default function HeroCarousel({ clips, logos }: { clips: Clip[]; logos: S
           if (Math.abs(info.offset.x) < 40 || Math.abs(info.offset.x) < Math.abs(info.offset.y)) return;
           go(info.offset.x < 0 ? 1 : -1);
         }}
-        className="relative -mx-5 h-[calc(var(--aw)*16/9+32px)] w-[calc(100%+40px)] touch-pan-y overflow-x-clip [--aw:min(236px,62vw)] [--edge:-44px] [--nw:150px] md:mx-0 md:h-[600px] md:w-[400px] md:overflow-x-visible md:[--aw:300px] md:[--edge:0px] md:[--nw:190px] md:[grid-area:stage]"
+        className="@container relative -mx-5 h-[calc(var(--aw)*16/9+32px)] w-[calc(100%+40px)] touch-pan-y overflow-x-clip [--aw:min(236px,62vw)] [--edge:-44px] [--tilt:7deg] md:mx-0 md:h-[600px] md:w-[400px] md:overflow-x-visible md:[--aw:300px] md:[--edge:0px] md:[--tilt:8deg] md:[grid-area:stage]"
       >
         <div
           aria-hidden="true"
@@ -191,7 +211,8 @@ export default function HeroCarousel({ clips, logos }: { clips: Clip[]; logos: S
               key={clip.slug}
               aria-hidden={!isActive}
               onClick={!isActive && Math.abs(offset) === 1 ? () => go(offset) : undefined}
-              className={`absolute top-1/2 aspect-[9/16] overflow-hidden border-ink bg-cornflower transition-[left,width,translate,rotate,opacity,border-radius,box-shadow] duration-[450ms] ease-out-expo ${ROLE_CLASSES[role]}`}
+              style={{ transform: ROLE_TRANSFORMS[role] }}
+              className={`absolute top-1/2 left-1/2 aspect-[9/16] w-(--aw) overflow-hidden border-ink bg-cornflower transition-[transform,opacity,border-radius,border-width,box-shadow] duration-[450ms] ease-out-expo will-change-transform ${ROLE_CLASSES[role]}`}
             >
               <Image
                 src={clip.poster}
@@ -208,12 +229,13 @@ export default function HeroCarousel({ clips, logos }: { clips: Clip[]; logos: S
                     ref={videoRef}
                     src={clip.src}
                     poster={clip.poster}
-                    loop
                     muted
                     playsInline
                     preload="metadata"
                     onPlay={() => setPlaying(true)}
                     onPause={() => setPlaying(false)}
+                    // When a clip finishes, move on to the next one (the loop wraps round).
+                    onEnded={() => go(1)}
                     onError={() => setFailed(true)}
                     className="absolute inset-0 size-full object-cover"
                   />

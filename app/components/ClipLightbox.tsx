@@ -93,12 +93,12 @@ export default function ClipLightbox({
         className="absolute inset-0 bg-ink/85"
       />
 
-      <div className="pointer-events-none relative flex flex-col items-center gap-4">
+      <div className="pointer-events-none relative flex flex-col items-center">
         <motion.div
           layoutId={layoutId}
           transition={{ type: "spring", stiffness: 380, damping: 36 }}
           style={{ borderRadius: 28 }}
-          className="pointer-events-auto relative aspect-[9/16] w-[min(calc(100vw-40px),calc(min(78svh,860px)*9/16))] overflow-hidden border-[3px] border-ink bg-ink shadow-pop-8"
+          className="pointer-events-auto relative aspect-[9/16] w-[min(calc(100vw-40px),calc(min(86svh,900px)*9/16))] overflow-hidden border-[3px] border-ink bg-ink shadow-pop-8"
         >
           <img src={clip.poster} alt="" className="absolute inset-0 size-full object-cover" />
           {failed ? (
@@ -132,20 +132,7 @@ export default function ClipLightbox({
           )}
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0, transition: { delay: 0.15, duration: 0.25 } }}
-          exit={{ opacity: 0, transition: { duration: 0.1 } }}
-          className="pointer-events-auto flex max-w-[min(calc(100vw-40px),520px)] flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-white"
-        >
-          <span className="font-display text-xl leading-tight font-extrabold">{name}</span>
-          {views && (
-            <span className="text-sm font-semibold text-white/80 tabular">
-              {views} · {clip.platforms.join(" · ")}
-            </span>
-          )}
-          {buffering && !failed && <span className="sr-only">Loading</span>}
-        </motion.div>
+        {buffering && !failed && <span className="sr-only">Loading</span>}
       </div>
 
       <motion.button
