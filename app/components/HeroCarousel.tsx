@@ -14,6 +14,9 @@ type ShowLogos = Record<ShowId, { name: string; logo: LogoAsset | null; icon: Lo
 
 const PLAYER_ID = "hero";
 
+/** Hero clips start at 70% volume when the sound is turned on. */
+const START_VOLUME = 0.7;
+
 /** Where a card sits relative to the active one: -2…2 (±2 are hidden). */
 function offsetOf(i: number, index: number, n: number) {
   let d = (((i - index) % n) + n) % n;
@@ -79,6 +82,7 @@ export default function HeroCarousel({ clips, logos }: { clips: Clip[]; logos: S
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
+    v.volume = START_VOLUME; // the hero has no volume control, so always 70%
     v.muted = muted;
     if (shouldPlay) {
       v.play().catch(() => {

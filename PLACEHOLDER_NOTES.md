@@ -6,24 +6,25 @@ These items are still placeholders or unconfirmed. Everything else on the page i
 
 ## Logos: done
 
-All six logos are in `public/logos/`. They were trimmed or renamed from the originals in `public/images/logos/`. High Performance clips show the white icon on an ink chip in the hero stats card. To replace a logo, drop a new `public/logos/<id>.svg|png|webp`.
+All seven band logos, plus the UEA logo used in the writing list, are in `public/logos/`. They were trimmed or renamed from the originals in `public/images/logos/`. High Performance clips show the white icon on an ink chip in the hero stats card. To replace a logo, drop a new `public/logos/<id>.svg|png|webp`.
 
 ## The Times feature (print)
 
-Angus's Times feature ran in the paper, not online, so the card has no link. It shows "The Times · April 2026 · In print". Still needed, in `app/data/content.ts` under `timesFeature`:
+Angus's Times feature ran in the paper, not online, so the card has no link. It carries a "Printed in The Times, not online" bubble. Still needed, in `app/data/content.ts` under `timesFeature`:
 - **Headline:** currently `[Bylined feature headline]`
 - **Standfirst:** currently `[One-line standfirst for the Times feature]`
 - **Image:** a photo or scan of the printed page would make the strongest feature image (16:9 crop).
 
-## Article images (1 still needed)
+## Article images (2 still needed)
 
-These are currently coloured placeholder tiles. Add the files to `public/images/articles/` and set `image` (and optionally `imagePosition` for the crop) in `app/data/content.ts`.
+Add the files to `public/images/articles/` and set `image` (and optionally `imagePosition` for the crop) in `app/data/content.ts`.
 
 | Article | Suggested size |
 |---|---|
-| The Times feature | 1600×900 (16:9): a photo or scan of the printed page |
-| ~~Daily Mail: World Cup-winning captain in Uzbekistan…~~ | Done: `public/images/articles/world-cup.png` |
-| ~~Daily Mail: Morgan Rogers earns a spot in attack…~~ | Done: `public/images/articles/morgan-rogers.jpg` |
+| Featured: Spurs Web, "Pochettino to Tudor: Ranking Tottenham's modern managers…" (`featuredArticle`) | 1600×900 (16:9) |
+| The Times feature (`timesFeature`) | 1600×1000: a photo or scan of the printed page |
+| ~~Daily Mail: World Cup-winning captain…~~ | Done |
+| ~~Daily Mail: Morgan Rogers…~~ | Done |
 
 ## Untapped clips
 
@@ -31,7 +32,7 @@ Five Untapped clips are on the site (`untapped-2` … `untapped-6`), with **no t
 
 ## Dates
 
-The Spurs Web articles show "2026" only. Exact dates (month and year) are needed.
+Three older Spurs Web articles show "2026" only. Exact dates (month and year) are needed.
 
 ## Copy to confirm
 

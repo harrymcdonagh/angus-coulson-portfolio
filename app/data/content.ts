@@ -9,6 +9,7 @@ export const LINKEDIN = "https://www.linkedin.com/in/angus-coulson-34701435b/";
 
 export interface FeaturedArticle {
   outlet: string;
+  brand: BrandId;
   date: string;
   title: string;
   url: string | null;
@@ -18,9 +19,22 @@ export interface FeaturedArticle {
   imagePosition?: string;
 }
 
+/** The lead card in Writing. Image still to come (placeholder for now). */
+export const featuredArticle: FeaturedArticle & { standfirst: string } = {
+  outlet: "The Spurs Web",
+  brand: "the-spurs-web",
+  date: "Mar 2026",
+  title: "Pochettino to Tudor: Ranking Tottenham’s modern managers by legacy and impact",
+  standfirst:
+    "From Igor Tudor to Mauricio Pochettino, let’s take a look at where each modern Tottenham manager ranks based on the legacy they leave.",
+  url: "https://www.spurs-web.com/spurs-news/pochettino-to-tudor-ranking-tottenhams-modern-managers-by-legacy-and-impact/",
+  image: null,
+};
+
 /** The Times feature, published in print (no online link). Headline, standfirst and image still to come. */
 export const timesFeature = {
   outlet: "The Times",
+  brand: "the-times" as BrandId,
   date: "April 2026",
   title: "[Bylined feature headline]",
   standfirst: "[One-line standfirst for the Times feature]",
@@ -31,6 +45,7 @@ export const timesFeature = {
 export const dailyMailFeatures: (FeaturedArticle & { tone: "royal" | "aqua" })[] = [
   {
     outlet: "Daily Mail Sport",
+    brand: "daily-mail-sport",
     date: "Jan 2026",
     title:
       "The World Cup-winning captain in Uzbekistan, the Premier League cult hero managing Pakistan…",
@@ -41,6 +56,7 @@ export const dailyMailFeatures: (FeaturedArticle & { tone: "royal" | "aqua" })[]
   },
   {
     outlet: "Daily Mail Sport",
+    brand: "daily-mail-sport",
     date: "Jan 2026",
     title: "Morgan Rogers earns a spot in attack… and which key Arsenal star is snubbed?",
     url: "https://www.dailymail.co.uk/sport/football/article-15422363/Morgan-Rogers-earns-spot-attack-alongside-two-England-team-mates-Aston-Villa-dominate-midfield-key-Arsenal-star-SNUBBED-Stats-boffins-reveal-combined-Gunners-vs-Villa-XI.html",
@@ -57,6 +73,13 @@ export const moreWriting: {
   title: string;
   url: string;
 }[] = [
+  {
+    outlet: "The Spurs Web",
+    brand: "the-spurs-web",
+    date: "Mar 2026",
+    title: "Six managers Tottenham Hotspur could turn to if Igor Tudor leaves this week",
+    url: "https://www.spurs-web.com/spurs-news/six-managers-tottenham-hotspur-could-turn-to-if-igor-tudor-leaves-this-week/",
+  },
   {
     outlet: "The Spurs Web",
     brand: "the-spurs-web",
