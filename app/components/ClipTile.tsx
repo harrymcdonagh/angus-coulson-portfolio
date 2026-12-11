@@ -24,14 +24,19 @@ export default function ClipTile({
   dashed?: boolean;
 }) {
   const [active, setActive] = useState(false);
+  const [failed, setFailed] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const id = `tile:${clip.slug}`;
 
   useEffect(() => onPlaybackClaim(id, () => videoRef.current?.pause()), [id]);
 
-  // Start playback as soon as the video element mounts after the click.
+  // Start playback as soon as the video element mounts after the click,
+  // and move focus to it so keyboard users don't drop to <body>.
   useEffect(() => {
-    if (active) videoRef.current?.play().catch(() => {});
+    if (!active) return;
+    const v = videoRef.current;
+    v?.focus({ preventScroll: true });
+    v?.play().catch(() => {});
   }, [active]);
 
   const name = clip.title ?? label;
@@ -44,7 +49,14 @@ export default function ClipTile({
           dashed ? "border-dashed" : ""
         }`}
       >
-        {active ? (
+        {failed ? (
+          <p
+            role="alert"
+            className="absolute inset-0 m-0 flex items-center justify-center bg-cream p-3 text-center text-[13px] font-bold"
+          >
+            Sorry, this clip couldn’t be loaded.
+          </p>
+        ) : active ? (
           <video
             ref={videoRef}
             src={clip.src}
@@ -53,7 +65,8 @@ export default function ClipTile({
             playsInline
             preload="auto"
             onPlay={() => claimPlayback(id)}
-            className="absolute inset-0 size-full bg-ink object-cover"
+            onError={() => setFailed(true)}
+            className="absolute inset-0 size-full bg-ink object-cover focus-visible:outline-offset-[-6px] focus-visible:outline-sun"
             aria-label={name}
           />
         ) : (
@@ -68,7 +81,7 @@ export default function ClipTile({
                 ? `Play ${name}, ${formatFull(clip.views)} views`
                 : `Play ${name}`
             }
-            className="group zoom-frame absolute inset-0 cursor-pointer"
+            className="group zoom-frame absolute inset-0 cursor-pointer after:pointer-events-none after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none focus-visible:after:shadow-[inset_0_0_0_3px_var(--color-ink),inset_0_0_0_6px_var(--color-sun),inset_0_0_0_8px_var(--color-ink)]"
           >
             <Image
               src={clip.poster}

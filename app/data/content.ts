@@ -158,6 +158,6 @@ export const skills = [
 
 export const radioTracks = [
   { title: "Cost of Living for Students", src: "/cost%20of%20living%20package%20radio.mp3" },
-  { title: "Mental Health Day at Carrow Road Stadium", src: "/mental%20health%20radio%20package.wav" },
-  { title: "Potential Social Media Ban for Students", src: "/social%20media%20radio%20package.wav" },
+  { title: "Mental Health Day at Carrow Road Stadium", src: "/mental%20health%20radio%20package.m4a" },
+  { title: "Potential Social Media Ban for Students", src: "/social%20media%20radio%20package.m4a" },
 ];

@@ -50,3 +50,27 @@ Raw source videos go in `public/vids/`, which is git-ignored.
 ### Logos
 
 Drop a file named `public/logos/<id>.svg` (or `.png` / `.webp`) and it replaces the dashed placeholder at the next build. The ids are `untapped`, `high-performance`, `hp-business`, `the-times`, `daily-mail-sport` and `the-spurs-web`. See `PLACEHOLDER_NOTES.md`.
+
+---
+
+## Design review (Impeccable)
+
+`PRODUCT.md` and `DESIGN.md` are the design context for [Impeccable](https://github.com/pbakaus/impeccable). The locked decisions are listed under **Do's and Don'ts** in `DESIGN.md`. Run the detector with:
+
+```bash
+.claude/skills/impeccable/scripts/impeccable detect --json app/
+.claude/skills/impeccable/scripts/impeccable detect --json http://localhost:3210/ --viewport 390x844
+```
+
+Waivers in `.impeccable/config.json`, each a locked decision from the build brief:
+
+| Rule | Why it's waived |
+|---|---|
+| `hard-offset-shadow` (whole rule) | Locked: the neo-brutalist look uses hard offset shadows with no blur. |
+| `overused-font` = Inter | The brief specifies Inter for body text, paired with Bricolage Grotesque. |
+| `cream-palette` (page scan) | Locked: cream page background. |
+| `nested-cards` (page scan) | Approved design: the Times feature card frames its image in a bordered tile. |
+
+The page-scan waivers are scoped to `http://localhost:3210/`. If you scan on another port, they won't apply until you re-add them.
+
+Raw radio WAVs were re-encoded to 128 kbps AAC (`.m4a`, about 2.5 MB each, down from 27 MB). The originals are in git history and in the git-ignored `public/vids/radio/`.

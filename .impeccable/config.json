@@ -1,0 +1,34 @@
+{
+  "detector": {
+    "ignoreRules": [
+      "hard-offset-shadow"
+    ],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-11T13:09:45.834Z",
+        "reason": "Brief mandates Inter for body text (BUILD_PROMPT §2); paired with Bricolage Grotesque for display"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "http://localhost:3210/"
+        ],
+        "createdAt": "2026-12-11T13:10:08.397Z",
+        "reason": "Approved design (design/b2pp-design.html): the Times feature card frames its image in a bordered tile"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "http://localhost:3210/"
+        ],
+        "createdAt": "2026-12-11T13:10:08.475Z",
+        "reason": "Locked decision in BUILD_PROMPT §9: cream page background"
+      }
+    ]
+  }
+}

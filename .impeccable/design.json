@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T12:35:13.690501+00:00",
+  "title": "Design System: Angus Coulson — Colour Pop Blue",
+  "extensions": {
+    "colorMeta": {
+      "cream": {
+        "role": "neutral",
+        "displayName": "Paper Cream",
+        "canonical": "#FFF6E9",
+        "tonalRamp": [
+          "#4C5058",
+          "#7C7C7E",
+          "#ACA8A5",
+          "#DBD5CC",
+          "#FFF6E9",
+          "#FFF9F0",
+          "#FFFBF6",
+          "#FFFEFC"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Board Ink",
+        "canonical": "#111827",
+        "tonalRamp": [
+          "#111827",
+          "#111827",
+          "#111827",
+          "#111827",
+          "#111827",
+          "#585D68",
+          "#A0A3A9",
+          "#DBDCDF"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Navy Ink",
+        "canonical": "#2D3B57",
+        "tonalRamp": [
+          "#182133",
+          "#1E283D",
+          "#232F46",
+          "#293650",
+          "#2D3B57",
+          "#6C7689",
+          "#ABB1BC",
+          "#E0E2E6"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Navy",
+        "canonical": "#3D4B66",
+        "tonalRamp": [
+          "#1C2537",
+          "#252F43",
+          "#2E3950",
+          "#36435D",
+          "#3D4B66",
+          "#778194",
+          "#B1B7C2",
+          "#E2E4E8"
+        ]
+      },
+      "cornflower": {
+        "role": "primary",
+        "displayName": "Cornflower",
+        "canonical": "#6FA0FF",
+        "tonalRamp": [
+          "#283A5D",
+          "#3B5588",
+          "#4E70B3",
+          "#618CDF",
+          "#6FA0FF",
+          "#9ABCFF",
+          "#C5D9FF",
+          "#E9F1FF"
+        ]
+      },
+      "royal": {
+        "role": "primary",
+        "displayName": "Royal Blue",
+        "canonical": "#1F4FD8",
+        "tonalRamp": [
+          "#142653",
+          "#173177",
+          "#1A3C9A",
+          "#1D47BD",
+          "#1F4FD8",
+          "#6284E4",
+          "#A5B9EF",
+          "#DDE5F9"
+        ]
+      },
+      "sky": {
+        "role": "primary",
+        "displayName": "Sky",
+        "canonical": "#B5DCFF",
+        "tonalRamp": [
+          "#3A495D",
+          "#5B7088",
+          "#7C97B3",
+          "#9CBFDF",
+          "#B5DCFF",
+          "#CBE6FF",
+          "#E1F1FF",
+          "#F4FAFF"
+        ]
+      },
+      "sun": {
+        "role": "secondary",
+        "displayName": "Sun",
+        "canonical": "#FFD66B",
+        "tonalRamp": [
+          "#4C4838",
+          "#7C6D46",
+          "#AC9453",
+          "#DBBA61",
+          "#FFD66B",
+          "#FFE297",
+          "#FFEFC4",
+          "#FFF9E9"
+        ]
+      },
+      "aqua": {
+        "role": "secondary",
+        "displayName": "Aqua",
+        "canonical": "#7FE0D0",
+        "tonalRamp": [
+          "#2C4A51",
+          "#427273",
+          "#589A95",
+          "#6EC2B7",
+          "#7FE0D0",
+          "#A5E9DE",
+          "#CCF3EC",
+          "#ECFAF8"
+        ]
+      },
+      "divider": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#EDE3D3",
+        "tonalRamp": [
+          "#484B52",
+          "#747374",
+          "#A09C97",
+          "#CCC5B9",
+          "#EDE3D3",
+          "#F2EBE0",
+          "#F8F4ED",
+          "#FCFBF8"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#4C525D",
+          "#7C8088",
+          "#ACAEB3",
+          "#DBDCDF",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The h1 only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2s."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Show-block and timeline h3s."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "View counts and totals; tabular."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Bullets, standfirsts."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero intro."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Metadata, badges, outlet · date."
+      },
+      "display-phone": {
+        "displayName": "Display (phone)",
+        "purpose": "h1 at phone widths."
+      },
+      "menu-link": {
+        "displayName": "Menu link",
+        "purpose": "Full-screen phone menu links."
+      },
+      "feature-headline": {
+        "displayName": "Feature headline",
+        "purpose": "The Times feature card headline."
+      },
+      "stat-box": {
+        "displayName": "Stat box",
+        "purpose": "Experience stat boxes; tabular."
+      },
+      "card-title": {
+        "displayName": "Card title",
+        "purpose": "Timeline org titles, radio track title."
+      },
+      "email-phone": {
+        "displayName": "Email (phone)",
+        "purpose": "Footer email link at phone widths."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Side-panel headings, wordmark, footer line."
+      },
+      "track-title-phone": {
+        "displayName": "Track title (phone)",
+        "purpose": "Radio now-playing title on phones."
+      },
+      "lead-phone": {
+        "displayName": "Lead (phone)",
+        "purpose": "Hero fact line and intro on phones; logo band title."
+      }
+    },
+    "shadows": [
+      {
+        "name": "pop-3",
+        "value": "3px 3px 0 #111827",
+        "purpose": "Phone menu button, phone play button"
+      },
+      {
+        "name": "pop-4",
+        "value": "4px 4px 0 #111827",
+        "purpose": "Buttons, compact phone cards"
+      },
+      {
+        "name": "pop-5",
+        "value": "5px 5px 0 #111827",
+        "purpose": "Phone cards and blocks"
+      },
+      {
+        "name": "pop-6",
+        "value": "6px 6px 0 #111827",
+        "purpose": "Medium cards"
+      },
+      {
+        "name": "pop-8",
+        "value": "8px 8px 0 #111827",
+        "purpose": "Big blocks, hero phone, footer photo"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All hover/press and carousel transitions, 150–450ms."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main call to action (Watch the clips, Email Angus).",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Watch the clips</a>",
+      "css": ".ds-btn{display:inline-block;padding:16px 26px;border-radius:999px;border:2.5px solid #111827;box-shadow:4px 4px 0 #111827;font:800 15px Inter,sans-serif;color:#111827;text-decoration:none;transition:transform 200ms cubic-bezier(0.16,1,0.3,1),box-shadow 200ms cubic-bezier(0.16,1,0.3,1);}.ds-btn-primary{background:#6FA0FF}.ds-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111827}.ds-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111827}.ds-btn:focus-visible{outline:3px solid #1F4FD8;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Second action (Read the writing, Message on LinkedIn).",
+      "html": "<a class=\"ds-btn2\" href=\"#\">Read the writing</a>",
+      "css": ".ds-btn2{display:inline-block;padding:16px 26px;border-radius:999px;border:2.5px solid #111827;background:#fff;box-shadow:4px 4px 0 #111827;font:700 15px Inter,sans-serif;color:#111827;text-decoration:none;transition:transform 200ms cubic-bezier(0.16,1,0.3,1),box-shadow 200ms cubic-bezier(0.16,1,0.3,1);}.ds-btn2:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111827}.ds-btn2:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111827}.ds-btn2:focus-visible{outline:3px solid #1F4FD8;outline-offset:3px}"
+    },
+    {
+      "name": "Stats Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Hero stats card: show logo, clip title, big view count, full count and platforms.",
+      "html": "<div class=\"ds-stats\"><div class=\"ds-logo\">Logo</div><div class=\"ds-t\">Dan Burn</div><div class=\"ds-n\">4.1M</div><div class=\"ds-s\">4,100,000 views · Instagram · Facebook · TikTok</div></div>",
+      "css": ".ds-stats{width:260px;padding:24px;border-radius:28px;background:#fff;border:2.5px solid #111827;box-shadow:6px 6px 0 #111827;display:flex;flex-direction:column;gap:12px;font-family:Inter,sans-serif;color:#111827}.ds-logo{width:150px;height:48px;border-radius:12px;background:#FFF6E9;border:2px dashed #111827;display:flex;align-items:center;justify-content:center;font:700 12px Inter,sans-serif}.ds-t{font:800 24px 'Bricolage Grotesque',sans-serif}.ds-n{font:800 88px/0.9 'Bricolage Grotesque',sans-serif;letter-spacing:-0.04em;font-variant-numeric:tabular-nums}.ds-s{font-size:14px;color:#2D3B57}"
+    },
+    {
+      "name": "Clip Tile",
+      "kind": "custom",
+      "description": "9:16 clip tile with view badge and play disc; title below.",
+      "html": "<div class=\"ds-tile-wrap\"><button class=\"ds-tile\" aria-label=\"Play Dan Burn\"><span class=\"ds-play\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\"><polygon points=\"8,5 19,12 8,19\" fill=\"#111827\"/></svg></span><span class=\"ds-badge\">4.1M</span></button><div class=\"ds-tt\">Dan Burn</div></div>",
+      "css": ".ds-tile-wrap{width:140px;display:flex;flex-direction:column;gap:10px;font-family:Inter,sans-serif}.ds-tile{position:relative;aspect-ratio:9/16;border-radius:20px;background:#6FA0FF;border:2.5px solid #111827;cursor:pointer;padding:0}.ds-tile:focus-visible{outline:3px solid #1F4FD8;outline-offset:3px}.ds-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #111827;display:flex;align-items:center;justify-content:center;transition:transform 200ms cubic-bezier(0.16,1,0.3,1)}.ds-tile:hover .ds-play{transform:translate(-50%,-50%) scale(1.1)}.ds-badge{position:absolute;left:8px;bottom:8px;padding:4px 10px;border-radius:999px;background:#fff;border:2px solid #111827;font:800 13px Inter,sans-serif;font-variant-numeric:tabular-nums}.ds-tt{font:700 13px/1.3 Inter,sans-serif;color:#111827}"
+    },
+    {
+      "name": "Show Block",
+      "kind": "card",
+      "refersTo": "show-block",
+      "description": "Colour slab per show with name, stat and clip grid.",
+      "html": "<section class=\"ds-show\"><div><h3>The High Performance Podcast</h3><p>His first two months on its socials were the two biggest in the brand's history.</p></div><div class=\"ds-stat\"><b>20.6M</b><span>views from 7 clips</span></div></section>",
+      "css": ".ds-show{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:32px;border-radius:36px;background:#6FA0FF;border:2.5px solid #111827;box-shadow:8px 8px 0 #111827;font-family:Inter,sans-serif;color:#111827}.ds-show h3{margin:0;font:800 36px 'Bricolage Grotesque',sans-serif;letter-spacing:-0.03em}.ds-show p{margin:8px 0 0;font:500 15px/1.5 Inter,sans-serif}.ds-stat{text-align:right}.ds-stat b{display:block;font:800 52px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-0.04em;font-variant-numeric:tabular-nums}.ds-stat span{font:600 14px Inter,sans-serif}"
+    },
+    {
+      "name": "Navigation Pill",
+      "kind": "nav",
+      "description": "Desktop pill nav with Download CV.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Clips</a><a href=\"#\">Writing</a><a href=\"#\">Audio</a><a href=\"#\">Experience</a><a class=\"ds-cv\" href=\"#\">Download CV</a></nav>",
+      "css": ".ds-nav{display:inline-flex;gap:8px;padding:6px;border-radius:999px;background:#fff;border:2.5px solid #111827;font:600 14px Inter,sans-serif}.ds-nav a{padding:10px 16px;border-radius:999px;color:#111827;text-decoration:none;transition:background 200ms}.ds-nav a:hover{background:#FFF6E9}.ds-nav a:focus-visible{outline:3px solid #1F4FD8;outline-offset:3px}.ds-nav .ds-cv{border:2px solid #111827}.ds-nav .ds-cv:hover{background:#FFD66B}"
+    },
+    {
+      "name": "Skill Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Skill and tool chips in the side panel.",
+      "html": "<span class=\"ds-chip\">Premiere Pro</span>",
+      "css": ".ds-chip{display:inline-block;padding:6px 10px;border-radius:999px;background:#fff;border:2px solid #111827;font:600 13px Inter,sans-serif;color:#111827}"
+    },
+    {
+      "name": "Radio Play Button",
+      "kind": "button",
+      "description": "Sun circle play/pause on the royal radio card.",
+      "html": "<button class=\"ds-play-btn\" aria-label=\"Play\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\"><polygon points=\"8,5 19,12 8,19\" fill=\"#111827\"/></svg></button>",
+      "css": ".ds-play-btn{width:76px;height:76px;border-radius:50%;background:#FFD66B;border:2.5px solid #111827;box-shadow:4px 4px 0 #111827;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform 200ms cubic-bezier(0.16,1,0.3,1),box-shadow 200ms cubic-bezier(0.16,1,0.3,1);}.ds-play-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111827}.ds-play-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111827}.ds-play-btn:focus-visible{outline:3px solid #FFD66B;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Clip Board",
+    "overview": "The page is a bright pinboard of work. Every clip, stat and article sits on its own chunky card with a thick ink outline and a hard offset shadow, as if it had been pinned to a board. The numbers are the headlines: view counts are set as large as the section titles, so a visitor reads \"4.1M\" before any sentence about it.\n\nColour sorts things rather than decorating them. Each show block takes one colour from the blue family, cream holds the page together, and sun yellow appears only where the eye should land first. Motion is physical and brief: things lift when you point at them and press when you click, and nothing fades or slides in on scroll.\n\nThe visual decisions are locked (see Do's and Don'ts). Reviews refine inside this system and never redirect it.",
+    "keyCharacteristics": [
+      "Cream page, a blue palette, and sun yellow as the single warm accent.",
+      "2.5px ink borders and hard offset shadows with no blur, everywhere.",
+      "Big tabular numerals: view counts are typeset like headlines.",
+      "Clips appear in 9:16 phone shapes, with titles under the tiles.",
+      "A dedicated phone layout, not a squashed desktop."
+    ],
+    "rules": [
+      {
+        "name": "The One Warm Thing Rule",
+        "body": "Sun is the only warm colour. If two sun elements compete in one view, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Grey Rule",
+        "body": "Secondary text is navy-tinted (ink-soft or ink-muted). Never use a neutral grey, and never drop below 4.5:1 contrast.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every view count, stat, time and duration uses `font-variant-numeric: tabular-nums`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tracking Floor Rule",
+        "body": "Letter-spacing never goes tighter than −0.04em.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lift Rule",
+        "body": "Interactive cards and buttons lift 2px up-left on hover while their shadow grows by 2px. On press they move 2px down-right and the shadow shrinks to 1px. Use 150–250ms with an exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`).",
+        "section": "elevation"
+      },
+      {
+        "name": "The Flat-Tile Rule",
+        "body": "Clip tiles, logo tiles, chips and tracklist rows carry borders but no shadow. Shadows are reserved for containers and buttons.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the cream background, the blue palette and sun as the single warm accent. *(Locked.)*",
+      "**Do** keep the neo-brutalist look: 2.5px ink borders and hard offset shadows. *(Locked.)*",
+      "**Do** keep the hero carousel to the top 5 clips by views, in an infinite loop, with tilted neighbours peeking on both sides. *(Locked.)*",
+      "**Do** keep the small arrows under the carousel, with no dots. *(Locked.)*",
+      "**Do** show the show logo in the hero stats card, with no clip counter and no percentage of views. *(Locked.)*",
+      "**Do** keep \"Social producer for podcasts and sport\" as the h1 and the \"21M+ views\" phrasing. *(Locked.)*",
+      "**Do** keep clip titles under the clip tiles. They're titles, not captions. *(Locked.)*",
+      "**Do** keep the show blocks in this order: Untapped, High Performance, HP Business. *(Locked.)*",
+      "**Do** derive every view total from `app/data/clips.ts`.",
+      "**Do** respect `prefers-reduced-motion`: no autoplay and no count-up."
+    ],
+    "donts": [
+      "**Don't** introduce violet, lavender or neutral greys. *(Locked.)*",
+      "**Don't** add fade-in-on-scroll, parallax or blurred or soft shadows.",
+      "**Don't** auto-advance the carousel.",
+      "**Don't** let two clips (or a clip and the radio) play at once.",
+      "**Don't** add one-off hex values in components. Use the tokens in `app/globals.css`.",
+      "**Don't** invent figures, quotes, testimonials or links."
+    ]
+  }
+}

@@ -58,6 +58,7 @@ export default function HeroCarousel({ clips, logos }: { clips: Clip[]; logos: S
   const [pageVisible, setPageVisible] = useState(true);
   const [suspended, setSuspended] = useState(false); // another player took over
   const [started, setStarted] = useState(false); // reduced motion: visitor pressed play
+  const [failed, setFailed] = useState(false); // active clip failed to load
 
   const active = clips[index];
   const shouldPlay = !suspended && inView && pageVisible && (reduced ? started : true);
@@ -66,6 +67,7 @@ export default function HeroCarousel({ clips, logos }: { clips: Clip[]; logos: S
     (delta: number) => {
       setIndex((i) => (((i + delta) % n) + n) % n);
       setPlaying(false);
+      setFailed(false);
       setSuspended(false);
       setStarted(false);
     },
@@ -206,6 +208,7 @@ export default function HeroCarousel({ clips, logos }: { clips: Clip[]; logos: S
                     preload="metadata"
                     onPlay={() => setPlaying(true)}
                     onPause={() => setPlaying(false)}
+                    onError={() => setFailed(true)}
                     className="absolute inset-0 size-full object-cover"
                   />
                   <button
@@ -213,9 +216,14 @@ export default function HeroCarousel({ clips, logos }: { clips: Clip[]; logos: S
                     onClick={onTap}
                     aria-label={tapLabel}
                     aria-pressed={playing && !reduced ? !muted : undefined}
-                    className="group absolute inset-0 flex cursor-pointer items-center justify-center"
+                    disabled={failed}
+                    className="group absolute inset-0 flex cursor-pointer items-center justify-center focus-visible:shadow-[inset_0_0_0_3px_var(--color-ink)] focus-visible:outline-offset-[-6px] focus-visible:outline-sun disabled:cursor-default"
                   >
-                    {!playing ? (
+                    {failed ? (
+                      <span role="alert" className="mx-4 rounded-2xl border-2 border-ink bg-cream px-3 py-2 text-center text-[13px] font-bold">
+                        Sorry, this clip couldn’t be loaded.
+                      </span>
+                    ) : !playing ? (
                       <span className="flex size-[60px] items-center justify-center rounded-full border-[2.5px] border-ink bg-white transition-transform duration-200 ease-out-expo group-hover:scale-105 md:size-[68px]">
                         <Play size={24} fill="currentColor" strokeWidth={0} aria-hidden="true" className="ml-0.5" />
                       </span>

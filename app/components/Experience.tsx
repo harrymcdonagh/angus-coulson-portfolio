@@ -6,6 +6,7 @@ function CvButton({ className = "" }: { className?: string }) {
   return (
     <a
       href="/cv.pdf"
+      download="Angus-Coulson-CV.pdf"
       className={`press items-center justify-center gap-2.5 rounded-full border-[2.5px] border-ink bg-white font-bold no-underline ${className}`}
     >
       Download full CV

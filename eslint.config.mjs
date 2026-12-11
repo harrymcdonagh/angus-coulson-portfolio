@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Tooling installed by Impeccable (not app code):
+    ".claude/**",
+    ".impeccable/**",
   ]),
 ]);
 

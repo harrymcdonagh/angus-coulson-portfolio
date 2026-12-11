@@ -100,6 +100,7 @@ export default function SiteNav() {
           ))}
           <a
             href="/cv.pdf"
+            download="Angus-Coulson-CV.pdf"
             className="rounded-full border-2 border-ink bg-white px-[18px] py-2.5 no-underline transition-colors duration-200 ease-out-expo hover:bg-sun"
           >
             Download CV
@@ -178,6 +179,7 @@ export default function SiteNav() {
           <div className="px-5 pb-[max(32px,env(safe-area-inset-bottom))]">
             <a
               href="/cv.pdf"
+              download="Angus-Coulson-CV.pdf"
               className="press flex items-center justify-center gap-2.5 rounded-full border-[2.5px] border-ink bg-sun p-4 text-base font-extrabold text-ink no-underline"
             >
               Download CV

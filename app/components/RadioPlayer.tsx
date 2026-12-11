@@ -32,6 +32,7 @@ export default function RadioPlayer() {
   const [durations, setDurations] = useState<number[]>(() => radioTracks.map(() => NaN));
   const [volume, setVolume] = useState(0.8);
   const [error, setError] = useState(false);
+  const [buffering, setBuffering] = useState(false);
 
   const audio = useCallback((i: number) => audioRefs.current[i] ?? null, []);
   const duration = durations[active];
@@ -56,6 +57,8 @@ export default function RadioPlayer() {
       const a = audio(i);
       if (!a) return;
       setError(false);
+      // HAVE_FUTURE_DATA = 3: anything less means a visible wait.
+      if (a.readyState < 3) setBuffering(true);
       claimPlayback(PLAYER_ID);
       a.play().catch((err: unknown) => {
         if (!(err instanceof DOMException && err.name === "AbortError")) setError(true);
@@ -150,14 +153,24 @@ export default function RadioPlayer() {
           preload="metadata"
           onLoadedMetadata={(e) => recordDuration(i, e.currentTarget.duration)}
           onPlay={() => i === active && setPlaying(true)}
-          onPause={() => i === active && setPlaying(false)}
+          onPause={() => {
+            if (i !== active) return;
+            setPlaying(false);
+            setBuffering(false);
+          }}
+          onWaiting={() => i === active && setBuffering(true)}
+          onPlaying={() => i === active && setBuffering(false)}
           onEnded={() => {
             if (i !== active) return;
             setPlaying(false);
             setCurrentTime(0);
           }}
           onTimeUpdate={(e) => i === active && setCurrentTime(e.currentTarget.currentTime)}
-          onError={() => i === active && setError(true)}
+          onError={() => {
+            if (i !== active) return;
+            setError(true);
+            setBuffering(false);
+          }}
         />
       ))}
 
@@ -169,8 +182,15 @@ export default function RadioPlayer() {
               type="button"
               onClick={togglePlay}
               aria-label={playing ? `Pause ${track.title}` : `Play ${track.title}`}
-              className="press flex size-[60px] shrink-0 cursor-pointer items-center justify-center rounded-full border-[2.5px] border-ink bg-sun text-ink [--pop:3px] md:size-[76px] md:[--pop:4px]"
+              aria-busy={buffering || undefined}
+              className="press relative flex size-[60px] shrink-0 cursor-pointer items-center justify-center rounded-full border-[2.5px] border-ink bg-sun text-ink [--pop:3px] md:size-[76px] md:[--pop:4px]"
             >
+              {buffering && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -inset-[7px] animate-spin rounded-full border-[3px] border-transparent border-t-white motion-reduce:animate-none"
+                />
+              )}
               {playing ? (
                 <Pause size={26} fill="currentColor" strokeWidth={0} aria-hidden="true" />
               ) : (
@@ -180,6 +200,7 @@ export default function RadioPlayer() {
             <div className="min-w-0" aria-live="polite">
               <div className="text-xs font-semibold md:text-[13px]">
                 Now playing · {active + 1} of {radioTracks.length}
+                {buffering && " · Loading…"}
               </div>
               <h3 className="m-0 text-[19px] leading-[1.2] font-extrabold md:text-[26px] md:leading-[1.15]">
                 {track.title}
