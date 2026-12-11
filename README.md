@@ -1,43 +1,52 @@
-# Angus Coulson — Journalism Portfolio
+# Angus Coulson — Social producer portfolio
 
-Professional portfolio website for Angus Coulson, MA Broadcast & Digital Journalism student at the University of East Anglia.
+Portfolio for Angus Coulson, social producer for podcasts and sport. It leads with short-form clips and their view counts, and keeps his long-form writing and radio packages.
 
-Built with **Next.js**, **React**, **TypeScript**, and **Tailwind CSS**.
+Design: **"Colour Pop — Blue" (B2++)**, a neo-brutalist look with a cream page, a blue palette, sun yellow as the single warm accent, thick ink borders and hard offset shadows. The approved reference files live in `design/` (`b2pp-design.html` for desktop, `b2pp-phone.html` for phone). They're for reference only and are never served.
+
+Built with **Next.js 16** (App Router), **React 19**, **TypeScript**, **Tailwind CSS v4**, `lucide-react` and `motion`. Fully static, with no environment variables.
 
 ---
 
-## Getting Started (Local Development)
+## Getting started
 
 ```bash
-# Install dependencies
 npm install
-
-# Run the development server
-npm run dev
+npm run dev      # http://localhost:3000
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+> **Windows note:** run commands from the folder's real path casing (`D:\Projects\…`). Building from a differently cased path (`D:\PROJECTS\…`) makes Node load Next.js twice, and prerendering fails with "Expected workUnitAsyncStorage to have a store".
+
+## Deployment
+
+Deploys on Vercel as a static Next.js site. Push to GitHub, and Vercel builds each branch as a preview.
 
 ---
 
-## Deployment (Vercel)
+## Where things live
 
-This site is designed for one-click deployment on Vercel:
+| What | Where |
+|---|---|
+| Design tokens (colours, shadows, easing), base styles, `press` / `zoom-frame` utilities | `app/globals.css` |
+| Fonts (Bricolage Grotesque, Inter), metadata, Open Graph | `app/layout.tsx` |
+| Page composition | `app/page.tsx` |
+| **Clip data**: titles, views, platforms, files. Totals are derived from it. | `app/data/clips.ts` |
+| Writing, experience, education, skills, radio tracks, contact | `app/data/content.ts` |
+| Brand list and logo lookup | `app/data/brands.ts` |
+| Section components | `app/components/` |
+| One-player-at-a-time coordination (hero, tiles, radio) | `app/lib/playback.ts` |
+| Clip videos (540×960 H.264, faststart) and poster frames | `public/clips/`, `public/clips/posters/` |
 
-1. **Push this repo to GitHub** (if not already connected)
-2. Go to [vercel.com](https://vercel.com) and sign in
-3. Click **"Add New Project"** and import this GitHub repository
-4. Vercel will auto-detect Next.js — click **Deploy**
-5. Your site will be live at a `.vercel.app` URL within minutes
+### Adding or changing a clip
 
-No environment variables are needed — the site is fully static.
+1. Encode it: `ffmpeg -i in.mp4 -vf scale=540:960 -c:v libx264 -crf 26 -preset veryfast -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k public/clips/<slug>.mp4`
+2. Make the poster: `ffmpeg -ss 1 -i public/clips/<slug>.mp4 -frames:v 1 -q:v 4 public/clips/posters/<slug>.jpg`
+3. Add an entry to `clips` in `app/data/clips.ts`. The hero carousel always shows the top five by views, and the show totals update automatically.
 
----
+Raw source videos go in `public/vids/`, which is git-ignored.
 
-## Customising Content
+### Logos
 
-- **Images:** Replace the placeholder files in `/public/images/` (see `PLACEHOLDER_NOTES.md` for sizes)
-- **Articles & text:** Edit the data arrays and copy in `app/page.tsx`
-- **Metadata & SEO:** Update `app/layout.tsx`
-
-See `PLACEHOLDER_NOTES.md` for a full list of placeholder content to replace.
+Drop a file named `public/logos/<id>.svg` (or `.png` / `.webp`) and it replaces the dashed placeholder at the next build. The ids are `untapped`, `high-performance`, `hp-business`, `the-times`, `daily-mail-sport` and `the-spurs-web`. See `PLACEHOLDER_NOTES.md`.

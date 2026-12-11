@@ -103,7 +103,7 @@ export default function Experience() {
                     {r.stats.map((s) => (
                       <div
                         key={s.value}
-                        className="rounded-2xl border-2 border-ink bg-sun p-3 md:min-w-40 md:rounded-[18px] md:border-[2.5px] md:px-4 md:py-3.5"
+                        className="rounded-2xl border-2 border-ink bg-sun p-3 md:min-w-40 md:flex-[1_1_160px] md:rounded-[18px] md:border-[2.5px] md:px-4 md:py-3.5"
                       >
                         <div className="font-display text-2xl font-extrabold tabular md:text-[30px]">
                           {s.value}
@@ -113,7 +113,7 @@ export default function Experience() {
                     ))}
                   </div>
                 )}
-                <ul className="m-0 flex flex-col gap-1.5 pl-[18px] text-[15px] leading-normal text-ink-soft md:leading-[1.55]">
+                <ul className="m-0 flex list-disc flex-col gap-1.5 pl-[18px] text-[15px] leading-normal text-ink-soft md:leading-[1.55]">
                   {r.bullets.map((b) => (
                     <li key={b}>{b}</li>
                   ))}

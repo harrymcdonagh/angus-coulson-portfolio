@@ -21,6 +21,9 @@ function formatTime(s: number) {
     .padStart(2, "0")}`;
 }
 
+/** Track lengths round to the nearest second (158.96s → 2:39). */
+const formatLength = (s: number) => formatTime(Math.round(s));
+
 export default function RadioPlayer() {
   const audioRefs = useRef<(HTMLAudioElement | null)[]>([]);
   const [active, setActive] = useState(0);
@@ -192,16 +195,16 @@ export default function RadioPlayer() {
             aria-valuemin={0}
             aria-valuemax={Number.isFinite(duration) ? Math.round(duration) : 0}
             aria-valuenow={Math.round(currentTime)}
-            aria-valuetext={`${formatTime(currentTime)} of ${formatTime(duration)}`}
+            aria-valuetext={`${formatTime(currentTime)} of ${formatLength(duration)}`}
             onClick={onWaveClick}
             onKeyDown={onWaveKey}
-            className="flex h-11 cursor-pointer items-center gap-[3px] rounded-md md:h-14 md:gap-1"
+            className="flex h-11 cursor-pointer items-center gap-0.5 overflow-hidden rounded-md min-[400px]:gap-[3px] md:h-14 md:gap-1"
           >
             {WAVE.map((h, i) => (
               <div
                 key={i}
                 aria-hidden="true"
-                className={`min-w-0.5 flex-1 rounded-sm transition-colors duration-150 md:rounded ${
+                className={`min-w-px flex-1 rounded-sm transition-colors duration-150 md:rounded ${
                   (i + 0.5) / WAVE.length <= progress ? "bg-white" : "bg-white/35"
                 }`}
                 style={{ height: `${(h / 56) * 100}%` }}
@@ -211,7 +214,7 @@ export default function RadioPlayer() {
 
           <div className="flex flex-wrap items-center justify-between gap-3 md:gap-4">
             <div className="text-[13px] font-semibold tabular">
-              {formatTime(currentTime)} / {formatTime(duration)}
+              {formatTime(currentTime)} / {formatLength(duration)}
             </div>
             <div className="flex items-center gap-2">
               <button
@@ -272,7 +275,7 @@ export default function RadioPlayer() {
                 </span>
                 <span className="text-xs font-bold tabular">
                   <span className="sr-only">Length </span>
-                  {formatTime(durations[i])}
+                  {formatLength(durations[i])}
                 </span>
               </button>
             );

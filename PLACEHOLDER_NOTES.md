@@ -1,47 +1,53 @@
-# Placeholder Notes — Angus Coulson Portfolio
+# Placeholder notes
 
-Everything listed below is placeholder content that should be reviewed and replaced before the site goes fully live.
-
----
-
-## Images
-
-All images are in `/public/images/`. Replace each file with a real photo — the filename must stay the same.
-
-| File | Used In | Recommended Size | Notes |
-|------|---------|-----------------|-------|
-| `profile.jpg` | About section — portrait photo with red accent bar | 600x800px (3:4 portrait) | Displayed as a tall portrait. Use a professional headshot or editorial portrait. |
-| `at-work.jpg` | About section — secondary image | 800x500px (landscape, 16:10) | Action shot: reporting, on location, in a newsroom, etc. |
-
-Once real photos are added, **remove the placeholder overlay `<div>`** inside each image component in `app/page.tsx` (search for "Placeholder overlay" comments).
+These items are still placeholders or unconfirmed. Everything else on the page is real content.
 
 ---
 
-## Tagline
+## Logos (6 files)
 
-**Current:** "Telling stories that matter — from the pitch to the page."
-**Location:** Hero section in `app/page.tsx`
+Put each file in `public/logos/`. The site picks it up at build time, with no code change. SVG is preferred; PNG or WebP also work. They sit in white tiles, so use the dark or full-colour version of each logo.
 
-Replace with a personal tagline if preferred.
+| File | Used in |
+|---|---|
+| `untapped.svg` | Logo band; hero stats card (when an Untapped clip is in the top five) |
+| `high-performance.svg` | Logo band; hero stats card (all five current top clips) |
+| `hp-business.svg` | Logo band; hero stats card |
+| `the-times.svg` | Logo band |
+| `daily-mail-sport.svg` | Logo band |
+| `the-spurs-web.svg` | Logo band |
 
----
+## The Times feature
 
-## About Text
+In `app/data/content.ts`, under `timesFeature`:
+- **Headline:** currently `[Bylined feature headline]`
+- **Standfirst:** currently `[One-line standfirst for the Times feature]`
+- **Link:** currently none. The card isn't clickable until a URL is added.
+- **Image:** see below.
 
-**Location:** About section in `app/page.tsx`
+## Article images (3)
 
-The about copy is a polished draft based on the brief. Review and personalise — add specific achievements, interests, or career goals.
+These are currently coloured placeholder tiles. Add the files to `public/images/articles/` and set `image` in `app/data/content.ts`. Real images show in greyscale and turn to colour on hover.
 
----
+| Article | Suggested size |
+|---|---|
+| The Times feature | 1600×900 (16:9) |
+| Daily Mail: World Cup-winning captain in Uzbekistan… | 1200×600 (2:1) |
+| Daily Mail: Morgan Rogers earns a spot in attack… | 1200×600 (2:1) |
 
-## Article Descriptions
+## Untapped clips
 
-Each article entry has a 1–2 sentence placeholder description. These are based on the headlines but should be reviewed for accuracy.
+Five Untapped clips are on the site (`untapped-2` … `untapped-6`), with **no titles and no view counts** yet. To add them, set `title`, `views` and `display` on each Untapped entry in `app/data/clips.ts`. A clip with enough views would also join the hero carousel's top five.
 
-**Location:** `publishedWork` and `additionalWork` arrays at the top of `app/page.tsx`
+## Dates
 
----
+The Spurs Web articles show "2026" only. Exact dates (month and year) are needed.
 
-## Open Graph Image
+## Copy to confirm
 
-The OG image is set to `/images/profile.jpg` in `app/layout.tsx`. For best social sharing previews, create a dedicated `og-image.jpg` (1200x630px) and update the path in `layout.tsx`.
+- "My top 11 clips alone have **21M+ views**." This is derived from the clip data (21,209,000 across 11 clips).
+- The LinkedIn URL used is `linkedin.com/in/angus-coulson-34701435b`, which the old site used. The design file had `linkedin.com/in/angus-coulson`.
+
+## Open Graph image
+
+The social share image is `/images/at-work.jpeg` (1170×826). A dedicated 1200×630 `og-image.jpg` would crop better.
