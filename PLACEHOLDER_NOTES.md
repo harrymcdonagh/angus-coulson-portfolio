@@ -15,13 +15,13 @@ Angus's Times feature ran in the paper, not online, so the card has no link. It 
 - **Standfirst:** currently `[One-line standfirst for the Times feature]`
 - **Image:** a photo or scan of the printed page would make the strongest feature image (16:9 crop).
 
-## Article images (2 still needed)
+## Article images (1 still needed)
 
 Add the files to `public/images/articles/` and set `image` (and optionally `imagePosition` for the crop) in `app/data/content.ts`.
 
 | Article | Suggested size |
 |---|---|
-| Featured: Spurs Web, "Pochettino to Tudor: Ranking Tottenham's modern managers…" (`featuredArticle`) | 1600×900 (16:9) |
+| ~~Featured: Spurs Web, "Pochettino to Tudor…"~~ | Done: `poch_mourinho.webp` |
 | The Times feature (`timesFeature`) | 1600×1000: a photo or scan of the printed page |
 | ~~Daily Mail: World Cup-winning captain…~~ | Done |
 | ~~Daily Mail: Morgan Rogers…~~ | Done |

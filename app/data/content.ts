@@ -19,7 +19,7 @@ export interface FeaturedArticle {
   imagePosition?: string;
 }
 
-/** The lead card in Writing. Image still to come (placeholder for now). */
+/** The lead card in Writing. */
 export const featuredArticle: FeaturedArticle & { standfirst: string } = {
   outlet: "The Spurs Web",
   brand: "the-spurs-web",
@@ -28,7 +28,8 @@ export const featuredArticle: FeaturedArticle & { standfirst: string } = {
   standfirst:
     "From Igor Tudor to Mauricio Pochettino, let’s take a look at where each modern Tottenham manager ranks based on the legacy they leave.",
   url: "https://www.spurs-web.com/spurs-news/pochettino-to-tudor-ranking-tottenhams-modern-managers-by-legacy-and-impact/",
-  image: null,
+  image: "/images/articles/poch_mourinho.webp",
+  imagePosition: "50% 35%",
 };
 
 /** The Times feature, published in print (no online link). Headline, standfirst and image still to come. */
