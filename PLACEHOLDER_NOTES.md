@@ -30,10 +30,6 @@ Add the files to `public/images/articles/` and set `image` (and optionally `imag
 
 Five Untapped clips are on the site (`untapped-2` … `untapped-6`), with **no titles and no view counts** yet. To add them, set `title`, `views` and `display` on each Untapped entry in `app/data/clips.ts`. A clip with enough views would also join the hero carousel's top five.
 
-## Dates
-
-Three older Spurs Web articles show "2026" only. Exact dates (month and year) are needed.
-
 ## Copy to confirm
 
 - "My top 11 clips alone have **21M+ views**." This is derived from the clip data (21,209,000 across 11 clips).
