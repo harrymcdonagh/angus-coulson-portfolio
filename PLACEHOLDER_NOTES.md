@@ -4,17 +4,9 @@ These items are still placeholders or unconfirmed. Everything else on the page i
 
 ---
 
-## Logos (3 still needed)
+## Logos: done
 
-Done: Untapped, High Performance and HP Business are in `public/logos/`. They were trimmed from the originals in `public/images/logos/`. High Performance clips show the white icon (`high-performance-icon-white.png`) on an ink chip in the hero stats card, and the full logos are used everywhere else, including as the clip library titles.
-
-Still needed. Put each file in `public/logos/`, where the site picks it up at build time with no code change. SVG is preferred, and PNG or WebP also work. Use the dark or full-colour version, because they sit on white tiles.
-
-| File | Used in |
-|---|---|
-| `the-times.svg` | Logo band |
-| `daily-mail-sport.svg` | Logo band |
-| `the-spurs-web.svg` | Logo band |
+All six logos are in `public/logos/`. They were trimmed or renamed from the originals in `public/images/logos/`. High Performance clips show the white icon on an ink chip in the hero stats card. To replace a logo, drop a new `public/logos/<id>.svg|png|webp`.
 
 ## The Times feature
 

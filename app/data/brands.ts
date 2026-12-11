@@ -50,11 +50,21 @@ function pngSize(file: string): { width: number; height: number } | undefined {
   }
 }
 
+/** Width and height from an SVG's viewBox (or width/height attributes). */
+function svgSize(file: string): { width: number; height: number } | undefined {
+  const head = fs.readFileSync(file, "utf8").slice(0, 2000);
+  const vb = head.match(/viewBox="[\d.\s-]*?([\d.]+)[\s,]+([\d.]+)"/);
+  if (vb) return { width: Math.round(+vb[1]), height: Math.round(+vb[2]) };
+  const w = head.match(/\bwidth="([\d.]+)"/);
+  const h = head.match(/\bheight="([\d.]+)"/);
+  return w && h ? { width: Math.round(+w[1]), height: Math.round(+h[1]) } : undefined;
+}
+
 function resolveAsset(name: string): LogoAsset | null {
   for (const ext of EXTENSIONS) {
     const file = path.join(process.cwd(), "public", "logos", `${name}.${ext}`);
     if (!fs.existsSync(file)) continue;
-    const size = ext === "png" ? pngSize(file) : undefined;
+    const size = ext === "png" ? pngSize(file) : ext === "svg" ? svgSize(file) : undefined;
     return { src: `/logos/${name}.${ext}`, ...size };
   }
   return null;

@@ -20,7 +20,12 @@ export default function LogoBand() {
             <li
               key={b.id}
               className={`h-[58px] overflow-hidden rounded-[14px] border-2 border-ink bg-white text-[13px] font-semibold md:h-[72px] md:rounded-[18px] md:border-[2.5px] ${
-                b.logo ? "p-3" : "border-dashed"
+                !b.logo
+                  ? "border-dashed"
+                  : // Squarer marks (crest, badge) get less padding so they read at tile size.
+                    (b.logo.width ?? 4) / (b.logo.height ?? 1) < 2.5
+                    ? "p-1.5"
+                    : "p-3"
               }`}
             >
               <LogoSlot name={b.name} logo={b.logo} />
