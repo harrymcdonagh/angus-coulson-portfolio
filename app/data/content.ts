@@ -12,6 +12,8 @@ export interface FeaturedArticle {
   url: string | null;
   /** Article image; null renders the placeholder tile. */
   image: string | null;
+  /** CSS object-position for the crop, e.g. "50% 25%" to keep a face in frame. */
+  imagePosition?: string;
 }
 
 /** The Times feature. Headline, standfirst, link and image still to come. */
@@ -39,7 +41,8 @@ export const dailyMailFeatures: (FeaturedArticle & { tone: "royal" | "aqua" })[]
     date: "Jan 2026",
     title: "Morgan Rogers earns a spot in attack… and which key Arsenal star is snubbed?",
     url: "https://www.dailymail.co.uk/sport/football/article-15422363/Morgan-Rogers-earns-spot-attack-alongside-two-England-team-mates-Aston-Villa-dominate-midfield-key-Arsenal-star-SNUBBED-Stats-boffins-reveal-combined-Gunners-vs-Villa-XI.html",
-    image: null,
+    image: "/images/articles/morgan-rogers.jpg",
+    imagePosition: "50% 22%",
     tone: "aqua",
   },
 ];

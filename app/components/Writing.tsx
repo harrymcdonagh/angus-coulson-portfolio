@@ -11,6 +11,7 @@ const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>;
 function ArticleImage({
   src,
   alt,
+  position,
   ground,
   label,
   hideLabelOnPhone = false,
@@ -18,6 +19,7 @@ function ArticleImage({
 }: {
   src: string | null;
   alt: string;
+  position?: string;
   ground: string;
   label?: string;
   hideLabelOnPhone?: boolean;
@@ -33,7 +35,8 @@ function ArticleImage({
           alt={alt}
           fill
           sizes="(min-width: 768px) 600px, 100vw"
-          className="object-cover grayscale transition-[filter,transform] duration-250 ease-out-expo group-hover:grayscale-0"
+          style={position ? { objectPosition: position } : undefined}
+          className="object-cover grayscale transition-[filter,transform] duration-250 ease-out-expo group-hover:grayscale-0 [@media(hover:none)]:grayscale-0"
         />
       ) : (
         label && (
@@ -107,6 +110,7 @@ export default function Writing() {
             >
               <ArticleImage
                 src={a.image}
+                position={a.imagePosition}
                 alt=""
                 ground={a.tone === "royal" ? "bg-royal text-white" : "bg-aqua"}
                 label="Article image"

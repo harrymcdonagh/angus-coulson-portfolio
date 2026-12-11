@@ -16,15 +16,15 @@ In `app/data/content.ts`, under `timesFeature`:
 - **Link:** currently none. The card isn't clickable until a URL is added.
 - **Image:** see below.
 
-## Article images (3)
+## Article images (2 still needed)
 
-These are currently coloured placeholder tiles. Add the files to `public/images/articles/` and set `image` in `app/data/content.ts`. Real images show in greyscale and turn to colour on hover.
+These are currently coloured placeholder tiles. Add the files to `public/images/articles/` and set `image` (and optionally `imagePosition` for the crop) in `app/data/content.ts`. Real images show in greyscale and turn to colour on hover. On touch screens they're always in colour.
 
 | Article | Suggested size |
 |---|---|
 | The Times feature | 1600×900 (16:9) |
 | Daily Mail: World Cup-winning captain in Uzbekistan… | 1200×600 (2:1) |
-| Daily Mail: Morgan Rogers earns a spot in attack… | 1200×600 (2:1) |
+| ~~Daily Mail: Morgan Rogers earns a spot in attack…~~ | Done: `public/images/articles/morgan-rogers.jpg` |
 
 ## Untapped clips
 
