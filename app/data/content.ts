@@ -1,0 +1,163 @@
+/* ------------------------------------------------------------------ */
+/*  Writing, experience and contact content (copy from the design).   */
+/* ------------------------------------------------------------------ */
+
+export const EMAIL = "anguscoulson1@gmail.com";
+export const LINKEDIN = "https://www.linkedin.com/in/angus-coulson-34701435b/";
+
+export interface FeaturedArticle {
+  outlet: string;
+  date: string;
+  title: string;
+  url: string | null;
+  /** Article image; null renders the placeholder tile. */
+  image: string | null;
+}
+
+/** The Times feature. Headline, standfirst, link and image still to come. */
+export const timesFeature = {
+  outlet: "The Times",
+  date: "April 2026",
+  title: "[Bylined feature headline]",
+  standfirst: "[One-line standfirst for the Times feature]",
+  url: null as string | null,
+  image: null as string | null,
+};
+
+export const dailyMailFeatures: (FeaturedArticle & { tone: "royal" | "aqua" })[] = [
+  {
+    outlet: "Daily Mail Sport",
+    date: "Jan 2026",
+    title:
+      "The World Cup-winning captain in Uzbekistan, the Premier League cult hero managing Pakistan…",
+    url: "https://www.dailymail.co.uk/sport/football/article-15302859/The-World-Cup-winning-captain-Uzbekistan-Premier-League-cult-hero-managing-Pakistan-Man-United-treble-winner-charge-Trinidad-Tobago-legends-managing-unexpected-roles.html",
+    image: null,
+    tone: "royal",
+  },
+  {
+    outlet: "Daily Mail Sport",
+    date: "Jan 2026",
+    title: "Morgan Rogers earns a spot in attack… and which key Arsenal star is snubbed?",
+    url: "https://www.dailymail.co.uk/sport/football/article-15422363/Morgan-Rogers-earns-spot-attack-alongside-two-England-team-mates-Aston-Villa-dominate-midfield-key-Arsenal-star-SNUBBED-Stats-boffins-reveal-combined-Gunners-vs-Villa-XI.html",
+    image: null,
+    tone: "aqua",
+  },
+];
+
+export const moreWriting = [
+  {
+    outlet: "The Spurs Web",
+    date: "2026",
+    title: "10 players Tottenham should move on to raise £120m summer war chest",
+    url: "https://www.spurs-web.com/spurs-news/10-players-tottenham-should-look-to-move-on-to-raise-120m-this-summer/",
+  },
+  {
+    outlet: "The Spurs Web",
+    date: "2026",
+    title: "Cristian Romero out, Luka Vuskovic in? Why Tottenham need a defensive change",
+    url: "https://www.spurs-web.com/tottenham-hotspur-fan-articles/cristian-romero-out-luka-vuskovic-in-why-tottenham-need-a-defensive-change/",
+  },
+  {
+    outlet: "The Spurs Web",
+    date: "2026",
+    title: "Mauricio Pochettino’s iconic 2016/17 Tottenham team: Where are they now?",
+    url: "https://www.spurs-web.com/spurs-news/mauricio-pochettinos-iconic-2016-17-tottenham-team-where-are-they-now/",
+  },
+  {
+    outlet: "Concrete UEA",
+    date: "Nov 2025",
+    title: "Foreign students exploited by housing agencies",
+    url: "https://concreteuea.co.uk/2025/11/19/foreign-students-exploited-by-housing-agencies/",
+  },
+  {
+    outlet: "UEA Journalism",
+    date: "Jan 2026",
+    title: "Norwich City 5–0 West Brom: post-match report",
+    url: "https://ueajournalism.com/2026/01/21/it-is-a-generational-result-norwich-city-fans-delighted-with-5-0-win/",
+  },
+];
+
+export interface Role {
+  dates: string;
+  org: string;
+  role: string;
+  current?: boolean;
+  stats?: { value: string; label: string }[];
+  bullets: string[];
+}
+
+export const roles: Role[] = [
+  {
+    dates: "Jun 2026 – now",
+    org: "High Performance",
+    role: "Social Producer",
+    current: true,
+    stats: [
+      { value: "10.8M", label: "avg monthly views on Untapped, 2026" },
+      { value: "Top 2", label: "months in HP’s social history, his first two" },
+    ],
+    bullets: [
+      "Leads social for Untapped with Spencer Matthews; previously High Performance Podcast and HP Business.",
+      "Finds the standout moments in long-form interviews, then cuts, hooks and captions them for Instagram, Facebook and TikTok.",
+      "Tracks reach, watch time and retention in Meta Business Suite and TikTok Studio to shape what gets made next.",
+    ],
+  },
+  {
+    dates: "Apr 2026",
+    org: "The Times",
+    role: "Sports desk · Work experience",
+    bullets: [
+      "Research, fact-checking and editorial prep for features and match coverage, including a bylined feature.",
+    ],
+  },
+  {
+    dates: "Feb – May 2026",
+    org: "The Spurs Web",
+    role: "Freelance writer",
+    bullets: ["Pitched, researched and wrote SEO-optimised articles around matches and club news."],
+  },
+  {
+    dates: "Dec 2025 – Jan 2026",
+    org: "Daily Mail Sport",
+    role: "Work experience",
+    bullets: [
+      "Wrote and published digital sports articles and contributed to live blogs during breaking news.",
+    ],
+  },
+];
+
+export const education = [
+  {
+    course: "MA Broadcast & Digital Journalism",
+    place: "University of East Anglia",
+    short: "University of East Anglia",
+    years: "2025–2026",
+  },
+  {
+    course: "BA American History (2:1)",
+    place: "University of East Anglia",
+    short: "UEA",
+    years: "2022–2025",
+  },
+];
+
+export const skills = [
+  {
+    group: "Video & creative",
+    items: ["Premiere Pro", "OpusClip", "Canva", "Audition", "9:16 editing"],
+  },
+  {
+    group: "Social & analytics",
+    items: ["Meta Business Suite", "TikTok Studio", "Watch time", "Retention", "Reach"],
+  },
+  {
+    group: "Editorial",
+    items: ["Hooks & captions", "Copywriting", "Research", "Fact-checking", "SEO"],
+  },
+];
+
+export const radioTracks = [
+  { title: "Cost of Living for Students", src: "/cost%20of%20living%20package%20radio.mp3" },
+  { title: "Mental Health Day at Carrow Road Stadium", src: "/mental%20health%20radio%20package.wav" },
+  { title: "Potential Social Media Ban for Students", src: "/social%20media%20radio%20package.wav" },
+];
