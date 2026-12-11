@@ -18,7 +18,7 @@ const inter = Inter({
 
 const title = "Angus Coulson — Social producer for podcasts and sport";
 const description =
-  "Angus Coulson finds the moment in a two-hour conversation that millions will watch, then cuts, hooks and captions it for Instagram, Facebook and TikTok. His top 11 clips alone have 21M+ views.";
+  "Angus Coulson works across podcasts, turning long-form conversations and big moments into short-form social content. His top 11 clips have generated 21M+ views.";
 
 export const viewport: Viewport = {
   themeColor: "#fff6e9",

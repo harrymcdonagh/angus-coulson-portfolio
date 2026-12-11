@@ -21,18 +21,6 @@ function Buttons({ stacked = false }: { stacked?: boolean }) {
   );
 }
 
-const Intro = ({ withViews }: { withViews: boolean }) => (
-  <>
-    I find the moment in a two-hour conversation that millions will watch, then cut, hook and
-    caption it for Instagram, Facebook and TikTok.
-    {withViews && (
-      <>
-        {" "}
-        My top {clipCount} clips alone have <strong className="text-ink tabular">{viewsHeadline}</strong>.
-      </>
-    )}
-  </>
-);
 
 export default function Hero() {
   const shows: ShowId[] = ["untapped", "high-performance", "hp-business"];
@@ -57,15 +45,10 @@ export default function Hero() {
           and sport
         </h1>
 
-        {/* Phone: the one-line fact leads into the clips */}
-        <p className="m-0 text-[17px] leading-normal text-ink-soft md:hidden">
-          My top {clipCount} clips alone have <strong className="text-ink tabular">{viewsHeadline}</strong>.
-          Here are the top five.
-        </p>
-
-        {/* Desktop & tablet: full intro and buttons */}
-        <p className="m-0 hidden max-w-[520px] text-xl leading-[1.55] text-ink-soft md:block">
-          <Intro withViews />
+        <p className="m-0 max-w-[520px] text-[17px] leading-normal text-ink-soft md:text-xl md:leading-[1.55]">
+          I work across podcasts, turning long-form conversations and big moments into short-form
+          social content. I find, edit and package clips for social, with my top {clipCount}{" "}
+          generating <strong className="text-ink tabular">{viewsHeadline}</strong>.
         </p>
         <div className="hidden md:block">
           <Buttons />
@@ -76,11 +59,8 @@ export default function Hero() {
         <HeroCarousel clips={heroClips} logos={logos} />
       </div>
 
-      {/* Phone: intro and full-width buttons after the clips */}
-      <p className="m-0 mt-2 text-[17px] leading-[1.55] text-ink-soft md:hidden">
-        <Intro withViews={false} />
-      </p>
-      <div className="md:hidden">
+      {/* Phone: full-width buttons after the clips */}
+      <div className="mt-2 md:hidden">
         <Buttons stacked />
       </div>
     </header>
