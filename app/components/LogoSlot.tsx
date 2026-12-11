@@ -1,4 +1,5 @@
-/* eslint-disable @next/next/no-img-element -- logos are small static SVG/PNG files */
+/* eslint-disable @next/next/no-img-element -- logos are small static files; next/image adds nothing here */
+import type { LogoAsset } from "../data/brands";
 
 /**
  * A brand logo, or a labelled dashed placeholder until the file exists
@@ -11,7 +12,7 @@ export default function LogoSlot({
   className = "",
 }: {
   name: string;
-  logo: string | null;
+  logo: LogoAsset | null;
   /** Visible text in the placeholder. Defaults to the brand name. */
   placeholderLabel?: string;
   className?: string;
@@ -19,10 +20,13 @@ export default function LogoSlot({
   if (logo) {
     return (
       <img
-        src={logo}
+        src={logo.src}
         alt={name}
+        width={logo.width}
+        height={logo.height}
         className={`h-full w-full object-contain ${className}`}
         loading="lazy"
+        decoding="async"
       />
     );
   }

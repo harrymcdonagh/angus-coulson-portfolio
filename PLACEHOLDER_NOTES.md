@@ -4,15 +4,14 @@ These items are still placeholders or unconfirmed. Everything else on the page i
 
 ---
 
-## Logos (6 files)
+## Logos (3 still needed)
 
-Put each file in `public/logos/`. The site picks it up at build time, with no code change. SVG is preferred; PNG or WebP also work. They sit in white tiles, so use the dark or full-colour version of each logo.
+Done: Untapped, High Performance and HP Business are in `public/logos/`. They were trimmed from the originals in `public/images/logos/`. High Performance clips show the white icon (`high-performance-icon-white.png`) on an ink chip in the hero stats card, and the full logos are used everywhere else, including as the clip library titles.
+
+Still needed. Put each file in `public/logos/`, where the site picks it up at build time with no code change. SVG is preferred, and PNG or WebP also work. Use the dark or full-colour version, because they sit on white tiles.
 
 | File | Used in |
 |---|---|
-| `untapped.svg` | Logo band; hero stats card (when an Untapped clip is in the top five) |
-| `high-performance.svg` | Logo band; hero stats card (all five current top clips) |
-| `hp-business.svg` | Logo band; hero stats card |
 | `the-times.svg` | Logo band |
 | `daily-mail-sport.svg` | Logo band |
 | `the-spurs-web.svg` | Logo band |

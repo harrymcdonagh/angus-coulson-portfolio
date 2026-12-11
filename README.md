@@ -54,6 +54,8 @@ Raw source videos go in `public/vids/`, which is git-ignored.
 
 Drop a file named `public/logos/<id>.svg` (or `.png` / `.webp`) and it replaces the dashed placeholder at the next build. The ids are `untapped`, `high-performance`, `hp-business`, `the-times`, `daily-mail-sport` and `the-spurs-web`. See `PLACEHOLDER_NOTES.md`.
 
+The full logos (`<id>.png`) appear in the logo band and as the clip library titles. A white icon named `<id>-icon-white.png` takes priority in the hero stats card, where it sits on an ink chip. High Performance has one.
+
 ---
 
 ## Design review (Impeccable)

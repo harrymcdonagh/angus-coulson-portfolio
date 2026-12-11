@@ -9,18 +9,27 @@ export type BrandId =
   | "daily-mail-sport"
   | "the-spurs-web";
 
+export interface LogoAsset {
+  src: string;
+  /** Intrinsic size when known (PNG), so layout reserves the right box. */
+  width?: number;
+  height?: number;
+}
+
 export interface Brand {
   id: BrandId;
   name: string;
-  /** Resolved at build time from public/logos/<id>.(svg|png|webp). */
-  logo: string | null;
+  /** Full logo, dark on light: public/logos/<id>.(svg|png|webp). */
+  logo: LogoAsset | null;
+  /** White icon for dark chips: public/logos/<id>-icon-white.(svg|png|webp). */
+  icon: LogoAsset | null;
 }
 
 /** Logo band order. */
 const BRAND_LIST: { id: BrandId; name: string }[] = [
   { id: "untapped", name: "Untapped" },
   { id: "high-performance", name: "High Performance" },
-  { id: "hp-business", name: "HP Business" },
+  { id: "hp-business", name: "High Performance Business" },
   { id: "the-times", name: "The Times" },
   { id: "daily-mail-sport", name: "Daily Mail Sport" },
   { id: "the-spurs-web", name: "The Spurs Web" },
@@ -28,16 +37,35 @@ const BRAND_LIST: { id: BrandId; name: string }[] = [
 
 const EXTENSIONS = ["svg", "png", "webp"];
 
-function resolveLogo(id: BrandId): string | null {
+/** Width and height from a PNG's IHDR chunk. */
+function pngSize(file: string): { width: number; height: number } | undefined {
+  const fd = fs.openSync(file, "r");
+  try {
+    const buf = Buffer.alloc(24);
+    fs.readSync(fd, buf, 0, 24, 0);
+    if (buf.readUInt32BE(12) !== 0x49484452) return undefined; // "IHDR"
+    return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+function resolveAsset(name: string): LogoAsset | null {
   for (const ext of EXTENSIONS) {
-    const file = path.join(process.cwd(), "public", "logos", `${id}.${ext}`);
-    if (fs.existsSync(file)) return `/logos/${id}.${ext}`;
+    const file = path.join(process.cwd(), "public", "logos", `${name}.${ext}`);
+    if (!fs.existsSync(file)) continue;
+    const size = ext === "png" ? pngSize(file) : undefined;
+    return { src: `/logos/${name}.${ext}`, ...size };
   }
   return null;
 }
 
 export function getBrands(): Brand[] {
-  return BRAND_LIST.map((b) => ({ ...b, logo: resolveLogo(b.id) }));
+  return BRAND_LIST.map((b) => ({
+    ...b,
+    logo: resolveAsset(b.id),
+    icon: resolveAsset(`${b.id}-icon-white`),
+  }));
 }
 
 export function getBrand(id: BrandId): Brand {

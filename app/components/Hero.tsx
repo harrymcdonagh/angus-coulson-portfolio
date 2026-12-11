@@ -1,5 +1,5 @@
 import { allClipViews, heroClips, rankedClips, type ShowId } from "../data/clips";
-import { getBrand } from "../data/brands";
+import { getBrand, type LogoAsset } from "../data/brands";
 import HeroCarousel from "./HeroCarousel";
 
 const viewsHeadline = `${Math.floor(allClipViews / 1_000_000)}M+ views`; // "21M+ views"
@@ -39,9 +39,9 @@ export default function Hero() {
   const logos = Object.fromEntries(
     shows.map((id) => {
       const b = getBrand(id);
-      return [id, { name: b.name, logo: b.logo }];
+      return [id, { name: b.name, logo: b.logo, icon: b.icon }];
     }),
-  ) as Record<ShowId, { name: string; logo: string | null }>;
+  ) as Record<ShowId, { name: string; logo: LogoAsset | null; icon: LogoAsset | null }>;
 
   return (
     <header

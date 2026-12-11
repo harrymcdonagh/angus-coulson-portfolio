@@ -8,8 +8,9 @@ import { type Clip, type ShowId, formatFull } from "../data/clips";
 import { claimPlayback, onPlaybackClaim } from "../lib/playback";
 import CountUp from "./CountUp";
 import LogoSlot from "./LogoSlot";
+import type { LogoAsset } from "../data/brands";
 
-type ShowLogos = Record<ShowId, { name: string; logo: string | null }>;
+type ShowLogos = Record<ShowId, { name: string; logo: LogoAsset | null; icon: LogoAsset | null }>;
 
 const PLAYER_ID = "hero";
 
@@ -268,9 +269,20 @@ export default function HeroCarousel({ clips, logos }: { clips: Clip[]; logos: S
 
       {/* Stats card */}
       <div className="mt-1.5 grid w-full grid-cols-[minmax(0,1fr)_auto] items-end gap-x-4 gap-y-1.5 rounded-3xl border-[2.5px] border-ink bg-white px-5 py-[18px] shadow-pop-5 md:mt-0 md:flex md:flex-col md:items-stretch md:gap-3.5 md:self-center md:rounded-[28px] md:p-6 md:shadow-pop-6 md:[grid-area:stats]">
-        <div className="col-span-full h-[38px] w-[120px] overflow-hidden rounded-[10px] border-2 border-dashed border-ink bg-cream text-xs font-bold md:h-12 md:w-[150px] md:rounded-xl">
-          <LogoSlot name={showLogo.name} logo={showLogo.logo} placeholderLabel="Logo" />
-        </div>
+        {showLogo.icon ? (
+          // The show's white icon on an ink chip (the card itself is white).
+          <div className="col-span-full flex size-[38px] items-center justify-center rounded-[10px] border-2 border-ink bg-ink p-1.5 md:size-12 md:rounded-xl md:p-2">
+            <LogoSlot name={showLogo.name} logo={showLogo.icon} />
+          </div>
+        ) : showLogo.logo ? (
+          <div className="col-span-full h-[38px] w-[150px] md:h-12 md:w-[180px]">
+            <LogoSlot name={showLogo.name} logo={showLogo.logo} className="object-left" />
+          </div>
+        ) : (
+          <div className="col-span-full h-[38px] w-[120px] overflow-hidden rounded-[10px] border-2 border-dashed border-ink bg-cream text-xs font-bold md:h-12 md:w-[150px] md:rounded-xl">
+            <LogoSlot name={showLogo.name} logo={null} placeholderLabel="Logo" />
+          </div>
+        )}
         <div className="font-display text-xl leading-[1.2] font-extrabold md:text-2xl md:leading-[1.15] md:tracking-[-0.02em]">
           {active.title}
         </div>

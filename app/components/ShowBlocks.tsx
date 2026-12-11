@@ -5,6 +5,7 @@ import {
   totalViews,
   type ShowId,
 } from "../data/clips";
+import { getBrand } from "../data/brands";
 import ClipTile from "./ClipTile";
 
 interface ShowBlock {
@@ -15,6 +16,10 @@ interface ShowBlock {
   statLabel: string;
   bg: string;
   tileMin: string;
+  /** Height of the logo when it stands in for the title. */
+  logoHeight: string;
+  /** Words that follow the logo in the title (the logo says the rest). */
+  logoSuffix?: string;
 }
 
 const hp = clipsForShow("high-performance");
@@ -30,6 +35,8 @@ const blocks: ShowBlock[] = [
     statLabel: "avg monthly views, 2026",
     bg: "bg-aqua",
     tileMin: "md:grid-cols-[repeat(auto-fill,minmax(150px,1fr))] md:gap-4",
+    logoHeight: "h-10 md:h-14",
+    logoSuffix: "with Spencer Matthews",
   },
   {
     id: "high-performance",
@@ -39,6 +46,7 @@ const blocks: ShowBlock[] = [
     statLabel: `views from ${hp.length} clips`,
     bg: "bg-cornflower",
     tileMin: "md:grid-cols-[repeat(auto-fill,minmax(130px,1fr))] md:gap-3.5",
+    logoHeight: "h-7 md:h-10",
   },
   {
     id: "hp-business",
@@ -47,6 +55,7 @@ const blocks: ShowBlock[] = [
     statLabel: `views from ${hpb.length} clips · Instagram`,
     bg: "bg-sky",
     tileMin: "md:grid-cols-[repeat(auto-fill,minmax(130px,1fr))] md:gap-3.5",
+    logoHeight: "h-10 md:h-14",
   },
 ];
 
@@ -73,6 +82,7 @@ export default function ShowBlocks() {
       {blocks.map((block) => {
         const list = clipsForShow(block.id);
         const isUntapped = block.id === "untapped";
+        const { logo } = getBrand(block.id);
         return (
           <article
             key={block.id}
@@ -85,7 +95,24 @@ export default function ShowBlocks() {
                   id={`show-${block.id}`}
                   className="m-0 text-2xl leading-[1.15] font-extrabold tracking-[-0.02em] md:text-4xl md:tracking-[-0.03em]"
                 >
-                  {block.name}
+                  {logo ? (
+                    // The show's logo is the title; its name is the alt text.
+                    <span className="flex flex-wrap items-end gap-x-3 gap-y-2">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- static logo, intrinsic size set */}
+                      <img
+                        src={logo.src}
+                        width={logo.width}
+                        height={logo.height}
+                        alt={block.logoSuffix ? block.name.replace(` ${block.logoSuffix}`, "") : block.name}
+                        className={`block w-auto max-w-full ${block.logoHeight}`}
+                      />
+                      {block.logoSuffix && (
+                        <span className="text-lg leading-none md:text-2xl">{block.logoSuffix}</span>
+                      )}
+                    </span>
+                  ) : (
+                    block.name
+                  )}
                 </h3>
                 {block.line && (
                   <p
